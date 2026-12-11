@@ -1,3 +1,19 @@
+variable "state_bucket" {
+  description = "Bucket holding the state (backend, versions.tf)"
+  type        = string
+}
+
+variable "cloudflare_account_id" {
+  description = "Cloudflare account of the state bucket, for the endpoint (backend, versions.tf)"
+  type        = string
+}
+
+variable "state_passphrase" {
+  description = "Passphrase the state and plans are encrypted with, at least 16 characters"
+  type        = string
+  sensitive   = true
+}
+
 # Cloudflare account that owns agedrop.dev. Needs Zone · DNS · Edit and Zone · Single Redirect · Edit
 # on agedrop.dev, and Account · Cloudflare Pages · Edit. Used only to apply this stack.
 variable "cloudflare_api_token" {
