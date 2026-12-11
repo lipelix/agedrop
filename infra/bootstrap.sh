@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # One-time setup of agedrop's Cloudflare side, run by the owner in an interactive session on a laptop
-# (it has the browser that `tofu login` and the Cloudflare dashboard need):
+# (it has the browser the Cloudflare dashboard needs):
 #
-#   infra/bootstrap.sh --check   # read-only: tools, logins, tokens, Terraform Cloud workspace, tofu plan
+#   infra/bootstrap.sh --check   # read-only: tools, logins, tokens, state backend, tofu plan
 #   infra/bootstrap.sh           # the same, then apply after a "yes", deploy both sites and verify them
 #
-# What it automates: the Terraform Cloud login and workspace (local execution, like lipelix/zmrdly), the
+# What it automates: the state backend's values (from infra/local.env, template local.env.example), the
 # GitHub token (taken from `gh auth token`, so no PAT to create), checking both Cloudflare tokens against the
 # API, `tofu plan`/`apply`, the two deploy workflows, and checks of app.agedrop.dev, agedrop.dev and www.
 # What it cannot: creating the two Cloudflare API tokens, which only the dashboard can do. It asks for them
@@ -15,9 +15,6 @@
 set -euo pipefail
 
 REPO="lipelix/agedrop"
-TFC_HOST="app.terraform.io"
-TFC_ORG="lipelix"
-TFC_WORKSPACE="agedrop"
 DOMAIN="agedrop.dev"
 CF_API="https://api.cloudflare.com/client/v4"
 
@@ -53,44 +50,19 @@ TF_VAR_github_token="$(gh auth token)"
 export TF_VAR_github_token
 ok "using the gh login's token for the github provider (secrets and variables of $REPO)"
 
-# ------------------------------------------------------------------------------------------ Terraform Cloud
-step "Terraform Cloud ($TFC_ORG/$TFC_WORKSPACE)"
-CREDENTIALS="$HOME/.terraform.d/credentials.tfrc.json"
-tfc_token() {
-  [ -f "$CREDENTIALS" ] || return 0
-  json "d.get('credentials', {}).get('$TFC_HOST', {}).get('token', '')" <"$CREDENTIALS"
-}
-if [ -z "$(tfc_token)" ]; then
-  $CHECK_ONLY && die "no Terraform Cloud login in $CREDENTIALS: run tofu login $TFC_HOST (opens a browser)"
-  echo "   No Terraform Cloud login yet: tofu login opens a browser to create a user token."
-  tofu login "$TFC_HOST"
-fi
-TFC_TOKEN="$(tfc_token)"
-[ -n "$TFC_TOKEN" ] || die "tofu login did not store a token for $TFC_HOST"
-
-tfc() {
-  curl -sS -H "Authorization: Bearer $TFC_TOKEN" -H "Content-Type: application/vnd.api+json" "$@"
-}
-status="$(tfc -o "$WORK/workspace.json" -w '%{http_code}' \
-  "https://$TFC_HOST/api/v2/organizations/$TFC_ORG/workspaces/$TFC_WORKSPACE")"
-LOCAL_MODE='{"data":{"type":"workspaces","attributes":{"name":"'"$TFC_WORKSPACE"'","execution-mode":"local"}}}'
-if [ "$status" = 404 ]; then
-  $CHECK_ONLY && die "workspace $TFC_ORG/$TFC_WORKSPACE does not exist yet (the full run creates it)"
-  tfc -o /dev/null -X POST -d "$LOCAL_MODE" "https://$TFC_HOST/api/v2/organizations/$TFC_ORG/workspaces"
-  ok "created workspace $TFC_WORKSPACE with local execution"
-elif [ "$status" = 200 ]; then
-  mode="$(json "d['data']['attributes']['execution-mode']" <"$WORK/workspace.json")"
-  if [ "$mode" != local ]; then
-    $CHECK_ONLY && die "workspace $TFC_WORKSPACE runs in $mode mode; the full run switches it to local"
-    tfc -o /dev/null -X PATCH -d "$LOCAL_MODE" \
-      "https://$TFC_HOST/api/v2/organizations/$TFC_ORG/workspaces/$TFC_WORKSPACE"
-    ok "switched workspace $TFC_WORKSPACE from $mode to local execution"
-  else
-    ok "workspace $TFC_WORKSPACE exists, local execution"
-  fi
-else
-  die "Terraform Cloud answered $status for $TFC_ORG/$TFC_WORKSPACE (is the login for organization $TFC_ORG?)"
-fi
+# -------------------------------------------------------------------------------------------- State backend
+step "State backend (infra/local.env)"
+# The state is encrypted in an S3 bucket (versions.tf). The bucket's keys, the bucket and the passphrase come from
+# infra/local.env (gitignored, template local.env.example); the account comes from the zone below.
+unset AWS_PROFILE AWS_DEFAULT_PROFILE AWS_SESSION_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+[ -f local.env ] || die "missing infra/local.env: copy infra/local.env.example and fill it in"
+# shellcheck source=/dev/null
+. ./local.env
+for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY TF_VAR_state_bucket TF_VAR_state_passphrase; do
+  [ -n "${!name:-}" ] || die "missing $name in infra/local.env"
+done
+export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY TF_VAR_state_bucket TF_VAR_state_passphrase
+ok "state backend values present"
 
 # ------------------------------------------------------------------------------------------------ Cloudflare
 step "Cloudflare tokens (agedrop.dev account only, not a CF_API_TOKEN from your shell)"
@@ -122,6 +94,8 @@ cf "$TF_VAR_cloudflare_api_token" "/zones?name=$DOMAIN" >"$WORK/zone.json"
   die "the apply token cannot see the zone $DOMAIN: give it Zone resources for $DOMAIN"
 ACCOUNT_ID="$(json "d['result'][0]['account']['id']" <"$WORK/zone.json")"
 ACCOUNT_NAME="$(json "d['result'][0]['account']['name']" <"$WORK/zone.json")"
+TF_VAR_cloudflare_account_id="$ACCOUNT_ID"
+export TF_VAR_cloudflare_account_id
 [ "$(cf "$TF_VAR_cloudflare_api_token" "/accounts/$ACCOUNT_ID/pages/projects" | cf_ok True)" = True ] ||
   die "the apply token cannot read Pages in account $ACCOUNT_NAME: add Account · Cloudflare Pages · Edit"
 ok "apply token: zone $DOMAIN in account \"$ACCOUNT_NAME\" ($ACCOUNT_ID), Pages readable"

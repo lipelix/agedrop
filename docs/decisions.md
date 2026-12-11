@@ -136,7 +136,7 @@ one. The sign-in form links to GitHub's token page with the name and permission 
   `wrangler pages deploy` to the project `agedrop-app` on every push to `main` that touches the app.
   Cloudflare never builds the repository, so it needs no access to it. The project, the `app.agedrop.dev`
   domain and DNS record, and the repository's `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID`
-  variable are OpenTofu in `infra/` (Terraform Cloud state, as in lipelix/zmrdly), applied by the owner with
+  variable are OpenTofu in `infra/` (state encrypted in an S3-compatible bucket), applied by the owner with
   a token from the personal Cloudflare account. CI's token can edit Pages and nothing else.
 - **The browser tests run on the self-hosted runners** (WebKit as an iPhone 15, and Chromium), which install the
   browsers with `playwright install --with-deps`: the runners run as root on Ubuntu but have no Docker daemon for
@@ -513,3 +513,12 @@ is pushed. dotenvx ships `protect` / `precommit` for this. Item #23 of plan #21.
   workflows is missing, so repositories set up before can add it.
 - **`.gitignore` lines** from `init` and `protect`: `.env`, `.env.*`, `!.env.example`, `identity`, `*.identity`.
   The default identity lives outside the repository; the last two cover a `keygen --out` into it.
+
+## 2026-12-11 — The state lives in an encrypted S3-compatible bucket
+
+**Context.** `infra/` kept its state in Terraform Cloud, which `bootstrap.sh` logged in to and set up.
+
+**Decision.** The state is in an S3 bucket on Cloudflare R2 (`backend "s3"`, `use_lockfile`), encrypted with
+OpenTofu state encryption (`pbkdf2` + `aes_gcm`, enforced for state and plans). `bootstrap.sh` no longer logs in
+anywhere: it sources the gitignored `infra/local.env` (the bucket's keys, the bucket, the passphrase) and takes the
+account from the zone, as before.
