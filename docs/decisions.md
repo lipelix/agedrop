@@ -138,9 +138,8 @@ one. The sign-in form links to GitHub's token page with the name and permission 
   domain and DNS record, and the repository's `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID`
   variable are OpenTofu in `infra/` (state encrypted in an S3-compatible bucket), applied by the owner with
   a token from the personal Cloudflare account. CI's token can edit Pages and nothing else.
-- **The browser tests run on the self-hosted runners** (WebKit as an iPhone 15, and Chromium), which install the
-  browsers with `playwright install --with-deps`: the runners run as root on Ubuntu but have no Docker daemon for
-  job containers. GitHub is replaced by an in-memory
+- **The browser tests** (WebKit as an iPhone 15, and Chromium) install the browsers with
+  `playwright install --with-deps` instead of running in a Playwright container. GitHub is replaced by an in-memory
   double (`test/fake-github.ts`), and each test records every request the page sends to any host.
 - **Checked once against the real API (2026-11-14):** a throwaway branch with throwaway keys, fulfilled from
   the built page in WebKit and Chromium with a real token. Each fulfil was one commit (lock modified, request
@@ -218,17 +217,15 @@ the script), and runs only on the default branch, where the web UI looks for req
 ## 2026-11-14 — Release v0.1: npm with provenance from a signed tag
 
 **Context.** v0.1 should be a package people can trust: built in CI, traceable to a commit, and released by
-the maintainer on purpose. The repository's CI runs on self-hosted runners because the Actions budget of the
-private repository is exhausted.
+the maintainer on purpose.
 
 **Decision.**
 - **A pushed signed tag `v<version>` releases.** `.github/workflows/release.yml` refuses a lightweight tag, a tag
   whose signature GitHub does not verify, a tag that does not match `package.json`, and a version with no
   `CHANGELOG.md` section. Signing stays on the maintainer's machine; CI holds no signing key.
 - **npm provenance (Sigstore) on a GitHub-hosted runner.** npm generates provenance only on cloud-hosted runners
-  and only for public source repositories, so the release job ignores `RUNNER_LABELS`. Hosted runners are free for
-  public repositories, so this costs nothing once the repository is public, and the first release has to wait
-  for that.
+  and only for public source repositories, so the release job always runs on a GitHub-hosted runner and ignores
+  `RUNNER_LABELS`, and the first release has to wait for the repository to be public.
 - **`NPM_TOKEN` for the first publish, trusted publishing after.** A trusted publisher is configured on an existing
   package, so 0.1.0 goes out with a granular token. Afterwards a trusted publisher for `release.yml` replaces the
   token (npm 11.5.1 or newer, which the job installs, uses OIDC when no token is set).
@@ -302,7 +299,7 @@ before applying.
 authenticator. The open question from the 2026-11-14 owner passkey entry was whether Safari on a real iPhone
 derives PRF keys from an iCloud Keychain passkey, and if not, whether to add passphrase (scrypt) wrapping.
 
-**Check.** iPhone, iOS 27.0.1 (24A446), Safari, passkey in iCloud Keychain, against the deployed
+**Check.** iPhone, iOS 27, Safari, passkey in iCloud Keychain, against the deployed
 `app.agedrop.dev` and a throwaway private repository with one secret encrypted to a file-based owner key.
 - Sign-in with a fine-grained token, then **Owner → Set up a passkey** for a new owner: create the passkey and
   lock the key, one Face ID each. The backup was shown once, and the commit added `recipients/<name>.pub` and
@@ -408,9 +405,9 @@ exception, and a file-style name holds it.
 
 ## 2026-11-16 — The owner backup can be saved in the browser's passwords
 
-**Context.** On the first real setup the owner stored the backup in iCloud Keychain by hand: open Passwords,
-add an entry for app.agedrop.dev, paste the key. Restoring would have meant the reverse. The sheet only
-offered Copy and Download, and the first attempt was a screenshot.
+**Context.** Keeping the backup in a password manager meant doing it by hand: open the passwords app, add an
+entry for app.agedrop.dev, paste the key, and the reverse to restore. The sheet only offered Copy and Download,
+which invites a screenshot instead.
 
 **Decision.** The backup sheet holds a small username and password form, **Save in Passwords**: the
 username is `<name> owner key · <owner/repo>` (unlike the token entries, which are named `owner/name`) and

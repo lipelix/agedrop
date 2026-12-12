@@ -14,8 +14,8 @@ concurrency:
 
 jobs:
   check:
-    # The lipelix Actions budget is exhausted: the repo variable RUNNER_LABELS
-    # (["self-hosted","lipelix"]) routes the job to the self-hosted runners.
+    # The optional repo variable RUNNER_LABELS (a JSON array of runner labels) picks other runners;
+    # without it the job runs on ubuntu-latest.
     runs-on: ${{ vars.RUNNER_LABELS && fromJSON(vars.RUNNER_LABELS) || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
@@ -36,8 +36,8 @@ jobs:
       - run: npm run build:web
 
   web:
-    # The web UI in WebKit (iPhone) and Chromium. The self-hosted runners have no Docker daemon for
-    # job containers but run as root on Ubuntu, so Playwright installs the browsers and their libraries.
+    # The web UI in WebKit (iPhone) and Chromium. Playwright installs the browsers and their libraries
+    # on the runner, so the job needs no job container.
     runs-on: ${{ vars.RUNNER_LABELS && fromJSON(vars.RUNNER_LABELS) || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
