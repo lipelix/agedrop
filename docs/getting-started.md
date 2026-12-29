@@ -19,9 +19,9 @@ agedrop --version
 Run this in a new, private git repository, or in the repository you deploy from:
 
 ```sh
-agedrop init --owner alice          # agedrop.toml, agedrop.lock, and .gitignore lines for .env files
+agedrop init --owner alice          # agedrop.toml, agedrop.lock, .gitignore
 agedrop keygen alice --kind owner   # your key pair
-agedrop protect                     # a commit hook that refuses plaintext secrets
+agedrop protect                     # a commit hook against plaintext
 ```
 
 `keygen` wrote two files:

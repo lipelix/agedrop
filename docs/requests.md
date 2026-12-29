@@ -25,7 +25,9 @@ agedrop request myapp/prod SESSION_SECRET \
   --reason "Signs login cookies; any random value works" \
   --by "coding agent" \
   --generate "openssl rand -base64 32"
-git add requests && git commit -m "chore(secrets): request SESSION_SECRET" && git push
+git add requests
+git commit -m "chore(secrets): request SESSION_SECRET"
+git push
 ```
 
 This writes `requests/<id>.toml` and prints the id:
@@ -109,7 +111,8 @@ For a key pair, only the private key is stored, because only it is printed. Deri
 one can be read, for example on the server:
 
 ```sh
-agedrop exec myapp/prod -- sh -c 'printf "%s\n" "$SIGNING_KEY" | openssl ec -pubout'
+agedrop exec myapp/prod -- \
+  sh -c 'printf "%s\n" "$SIGNING_KEY" | openssl ec -pubout'
 ```
 
 ## Answer a request
@@ -143,4 +146,4 @@ See [Notifications](notifications.md).
 
 ## Tell your agent
 
-[Requesting secrets from an agent](agents.md) has the rules for an agent and a text to paste into its instructions.
+[For AI agents](agents.md) has the rules for an agent and a text to paste into its instructions.

@@ -1,4 +1,4 @@
-# Requesting secrets from an agent
+# For AI agents: requesting secrets
 
 This is for an AI agent or an automated session (a coding agent, a scheduled job, a CI bot) that needs a secret it
 does not have, and for whoever sets one up. The agent asks for the secret, a human provides it, and the agent never
@@ -82,8 +82,11 @@ The next session continues once the request file is gone.
 The agent's code refers to the secret by name and lets the host decrypt it at start-up, for example:
 
 ```sh
-agedrop exec myapp/prod -- node server.js          # values only in the child's environment
-agedrop pull myapp/prod --env /run/myapp/app.env   # or a mode 600 env file for docker compose
+# values only in the environment of the command
+agedrop exec myapp/prod -- node server.js
+
+# or a mode 600 env file for docker compose
+agedrop pull myapp/prod --env /run/myapp/app.env
 ```
 
 These run on the host, with the host's identity, as part of its deploy, not inside the agent's session.

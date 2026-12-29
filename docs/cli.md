@@ -103,7 +103,7 @@ agedrop add <scope> <NAME>
 Encrypts a value and writes `secrets/<scope>/<NAME>.age`. An existing secret is replaced.
 
 ```sh
-agedrop add myapp/prod DATABASE_URL            # type or paste one line, it is not shown
+agedrop add myapp/prod DATABASE_URL            # type or paste it, not shown
 agedrop add myapp/prod tls.key < server.key    # a file, byte for byte
 openssl rand -hex 32 | agedrop add myapp/prod INTERNAL_TOKEN
 ```

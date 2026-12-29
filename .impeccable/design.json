@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T14:30:44Z",
+  "title": "Design System: agedrop",
+  "extensions": {
+    "colorMeta": {
+      "reader-red": {
+        "role": "primary",
+        "displayName": "Reader red",
+        "canonical": "#ff4338",
+        "tonalRamp": [
+          "oklch(15% 0.073 27)",
+          "oklch(27% 0.126 27)",
+          "oklch(39% 0.178 27)",
+          "oklch(51% 0.21 27)",
+          "oklch(63% 0.21 27)",
+          "oklch(75% 0.168 27)",
+          "oklch(86% 0.095 27)",
+          "oklch(95% 0.032 27)"
+        ]
+      },
+      "public-cyan": {
+        "role": "secondary",
+        "displayName": "Public cyan",
+        "canonical": "#27c3e0",
+        "tonalRamp": [
+          "oklch(15% 0.045 215)",
+          "oklch(27% 0.078 215)",
+          "oklch(39% 0.111 215)",
+          "oklch(51% 0.13 215)",
+          "oklch(63% 0.13 215)",
+          "oklch(75% 0.104 215)",
+          "oklch(86% 0.059 215)",
+          "oklch(95% 0.019 215)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15171c",
+        "tonalRamp": [
+          "oklch(15% 0.004 265)",
+          "oklch(27% 0.007 265)",
+          "oklch(39% 0.01 265)",
+          "oklch(51% 0.012 265)",
+          "oklch(63% 0.012 265)",
+          "oklch(75% 0.01 265)",
+          "oklch(86% 0.005 265)",
+          "oklch(95% 0.002 265)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fcfcfd",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(39% 0.003 286)",
+          "oklch(51% 0.004 286)",
+          "oklch(63% 0.004 286)",
+          "oklch(75% 0.003 286)",
+          "oklch(86% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(27% 0.007 250)",
+          "oklch(39% 0.01 250)",
+          "oklch(51% 0.012 250)",
+          "oklch(63% 0.012 250)",
+          "oklch(75% 0.01 250)",
+          "oklch(86% 0.005 250)",
+          "oklch(95% 0.002 250)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#565c68",
+        "tonalRamp": [
+          "oklch(15% 0.008 262)",
+          "oklch(27% 0.013 262)",
+          "oklch(39% 0.019 262)",
+          "oklch(51% 0.022 262)",
+          "oklch(63% 0.022 262)",
+          "oklch(75% 0.018 262)",
+          "oklch(86% 0.01 262)",
+          "oklch(95% 0.003 262)"
+        ]
+      },
+      "red-text": {
+        "role": "primary",
+        "displayName": "Red text",
+        "canonical": "#c01408",
+        "tonalRamp": [
+          "oklch(15% 0.07 29)",
+          "oklch(27% 0.12 29)",
+          "oklch(39% 0.17 29)",
+          "oklch(51% 0.2 29)",
+          "oklch(63% 0.2 29)",
+          "oklch(75% 0.16 29)",
+          "oklch(86% 0.09 29)",
+          "oklch(95% 0.03 29)"
+        ]
+      },
+      "cyan-text": {
+        "role": "secondary",
+        "displayName": "Cyan text",
+        "canonical": "#00687d",
+        "tonalRamp": [
+          "oklch(15% 0.032 215)",
+          "oklch(27% 0.054 215)",
+          "oklch(39% 0.076 215)",
+          "oklch(51% 0.09 215)",
+          "oklch(63% 0.09 215)",
+          "oklch(75% 0.072 215)",
+          "oklch(86% 0.041 215)",
+          "oklch(95% 0.013 215)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "cipher": {
+        "displayName": "Cipher",
+        "purpose": "The big cipher on the landing page only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing page sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and inline code."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "State changes, 160 to 180 ms; the cipher's filter moves in 420 ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "two-columns",
+        "value": "860px"
+      },
+      {
+        "name": "three-columns",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one thing to do next.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Get started</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.4rem; border-radius: 999px; background: light-dark(#15171c, #f1f3f6); color: light-dark(#fcfcfd, #0f1117); font: 650 1.0625rem \"Host Grotesk\", system-ui, sans-serif; text-decoration: none; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: #ff4338; color: #15171c; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid light-dark(#00687d, #62d5ea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "description": "The second choice beside a primary button.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Follow on GitHub</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.4rem; border-radius: 999px; color: light-dark(#15171c, #f1f3f6); box-shadow: inset 0 0 0 2px light-dark(#15171c, #f1f3f6); font: 650 1.0625rem \"Host Grotesk\", system-ui, sans-serif; text-decoration: none; } .ds-btn-line:hover { background: #27c3e0; color: #15171c; box-shadow: none; } .ds-btn-line:focus-visible { outline: 3px solid light-dark(#00687d, #62d5ea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Page list",
+      "kind": "nav",
+      "refersTo": "nav-current",
+      "description": "The docs sidebar; the current page is a red pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Concepts</a><a href=\"#\" aria-current=\"page\">Requests</a><a href=\"#\">Guides</a></nav>",
+      "css": ".ds-nav { display: grid; width: 230px; font: 420 1rem \"Host Grotesk\", system-ui, sans-serif; } .ds-nav a { border-radius: 999px; padding: 5px 14px; color: light-dark(#30343d, #d0d5de); text-decoration: none; } .ds-nav a:hover { background: light-dark(#eef2f6, #1b1e27); } .ds-nav a[aria-current] { background: #ff4338; color: #15171c; font-weight: 660; } .ds-nav a:focus-visible { outline: 3px solid light-dark(#00687d, #62d5ea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Commands bold, options cyan, strings red.",
+      "html": "<pre class=\"ds-code\"><b>agedrop request</b> myapp/prod SESSION_SECRET \\\n  <i>--reason</i> <s>\"Signs login cookies\"</s></pre>",
+      "css": ".ds-code { margin: 0; overflow-x: auto; border-radius: 8px; padding: 1.15rem 1.5rem; background: light-dark(#eef2f6, #1b1e27); color: light-dark(#15171c, #f1f3f6); font: 400 0.9375rem/1.7 \"Google Sans Code\", ui-monospace, monospace; } .ds-code b { font-weight: 700; } .ds-code i { color: light-dark(#00687d, #62d5ea); font-style: normal; } .ds-code s { color: light-dark(#c01408, #ff8d85); text-decoration: none; }"
+    },
+    {
+      "name": "Mark",
+      "kind": "custom",
+      "description": "Two overlapping discs: who may read, who may not.",
+      "html": "<svg class=\"ds-mark\" viewBox=\"0 0 34 24\" width=\"68\" height=\"48\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#ff4338\"/><circle cx=\"22\" cy=\"12\" r=\"11\" fill=\"#27c3e0\"/></svg>",
+      "css": ".ds-mark { isolation: isolate; } .ds-mark circle { mix-blend-mode: multiply; } @media (prefers-color-scheme: dark) { .ds-mark circle { mix-blend-mode: screen; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One text in two inks",
+    "overview": "An encrypted file looks the same to everyone; the key decides who can read it. The design says that with print: two inks laid over each other are noise until you hold the filter of the right colour. Red is whoever may read. Cyan is whoever may not, and everything that is public.\n\nThe landing page plays it loud, with a full-width cipher and whole sections in one ink. The documentation is the same world with the volume down: a white page where an ink appears only when it says something.",
+    "keyCharacteristics": [
+      "Two inks and near-black on paper; nothing else has a colour.",
+      "Flat: no shadows, no gradients as decoration, no dark slabs for code.",
+      "Large, heavy, tight headlines over calm text.",
+      "Pills for what can be pressed or is selected, 8px blocks for code."
+    ],
+    "rules": [
+      {
+        "name": "The Meaning Rule",
+        "body": "An ink appears only when it says who may read, where you are, or what a piece of code is. A link is ink with an underline, not a colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Overlap Rule",
+        "body": "Where the inks overlap they mix: `multiply` in light mode, `screen` in dark mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Air Rule",
+        "body": "Headlines are tight, never tighter than -0.02em: below that the letters of Host Grotesk touch.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** check both modes; the inks stay the same, the paper changes.",
+      "**Do** put `on-ink` text on an ink, in both modes.",
+      "**Do** keep the site free of style attributes and inline styles; its CSP blocks them."
+    ],
+    "donts": [
+      "**Don't** use an ink as decoration, or for a link.",
+      "**Don't** set code on a dark slab in light mode.",
+      "**Don't** use Martian Mono outside the cipher.",
+      "**Don't** add a third colour."
+    ]
+  }
+}

@@ -7,6 +7,7 @@ export default tseslint.config(
       "dist/",
       "dist-web/",
       "dist-site/",
+      "dist-docs/",
       "node_modules/",
       "site/",
       ".impeccable/",

@@ -4,13 +4,13 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "nested-cards",
+        "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "site/index.html"
+          "dist-docs/*.html"
         ],
-        "createdAt": "2026-11-11T20:27:15.172Z",
-        "reason": "assistant triage: inner boxes are <pre> code blocks (carbon slips) on the letter sheet and dark band, content not a card layout"
+        "createdAt": "2026-12-29T13:22:44.214Z",
+        "reason": "assistant triage: built files are scanned without the linked theme CSS; measured on the running pages, h2 has no border and the .VPLocalNav text sits 12px or more from its rule; the running pages report nothing"
       },
       {
         "rule": "cramped-padding",
@@ -18,17 +18,27 @@
         "files": [
           "site/index.html"
         ],
-        "createdAt": "2026-12-29T12:37:41.807Z",
-        "reason": "assistant triage: .inside__wrap has 7rem block padding and side gutters on a full-width band; .table-wrap and .qa-list only have a top rule inside the padded .sheet"
+        "createdAt": "2026-12-29T14:25:37.000Z",
+        "reason": "assistant triage: the finding is the full-bleed cipher, an aria-hidden picture made of letters that has to run to the edge"
       },
       {
-        "rule": "flat-type-hierarchy",
+        "rule": "side-tab",
         "value": "*",
         "files": [
-          "site/index.html"
+          "dist-docs/agents.html",
+          "dist-docs/assets/*.css"
         ],
-        "createdAt": "2026-12-29T12:37:41.853Z",
-        "reason": "assistant triage: sizes are clamp() tokens; h1 is up to 4.1rem, h2 up to 2.75rem, body 1rem to 1.125rem, so steps are well over 1.25x"
+        "createdAt": "2026-12-29T14:31:01.311Z",
+        "reason": "assistant triage: VitePress default CSS in the build; theme/style.css sets blockquote border to 0 (measured 0px on the running page), the other rule is the divider between two key hints in the search button"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "dist-docs/assets/*.css"
+        ],
+        "createdAt": "2026-12-29T14:31:01.349Z",
+        "reason": "assistant triage: VitePress default CSS for the home page hero, a page type this site does not use"
       }
     ]
   }

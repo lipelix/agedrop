@@ -3,11 +3,12 @@
 # (it has the browser the Cloudflare dashboard needs):
 #
 #   infra/bootstrap.sh --check   # read-only: tools, logins, tokens, state backend, tofu plan
-#   infra/bootstrap.sh           # the same, then apply after a "yes", deploy both sites and verify them
+#   infra/bootstrap.sh           # the same, then apply after a "yes", deploy the three sites and verify them
 #
 # What it automates: the state backend's values (from infra/local.env, template local.env.example), the
 # GitHub token (taken from `gh auth token`, so no PAT to create), checking both Cloudflare tokens against the
-# API, `tofu plan`/`apply`, the two deploy workflows, and checks of app.agedrop.dev, agedrop.dev and www.
+# API, `tofu plan`/`apply`, the three deploy workflows, and checks of app.agedrop.dev, agedrop.dev, www and
+# doc.agedrop.dev.
 # What it cannot: creating the two Cloudflare API tokens, which only the dashboard can do. It asks for them
 # with hidden input and passes them to tofu as TF_VAR_* environment variables; it never writes them to disk.
 #
@@ -161,8 +162,8 @@ gh secret list --repo "$REPO" | grep -q '^CLOUDFLARE_API_TOKEN' || die "repo sec
 ok "repo secret CLOUDFLARE_API_TOKEN and variable CLOUDFLARE_ACCOUNT_ID are set"
 
 # ---------------------------------------------------------------------------------------------------- deploy
-step "Deploy both sites from main"
-for workflow in deploy-web.yml deploy-site.yml; do
+step "Deploy the three sites from main"
+for workflow in deploy-web.yml deploy-site.yml deploy-docs.yml; do
   before="$(gh run list --repo "$REPO" --workflow "$workflow" --limit 1 --json databaseId --jq '.[0].databaseId // 0')"
   gh workflow run "$workflow" --repo "$REPO" --ref main
   run=""
@@ -197,6 +198,10 @@ wait_for "https://www.$DOMAIN/spec?x=1" 301
 location="$(curl -sSI "https://www.$DOMAIN/spec?x=1" | awk 'tolower($1)=="location:"{print $2}' | tr -d '\r')"
 [ "$location" = "https://$DOMAIN/spec?x=1" ] || die "www redirects to $location"
 ok "https://www.$DOMAIN/ redirects to the apex, keeping path and query"
+wait_for "https://doc.$DOMAIN/cli" 200
+curl -sSI "https://doc.$DOMAIN/cli" | grep -qi "content-security-policy:.*script-src 'self' 'sha256-" ||
+  die "https://doc.$DOMAIN/cli has no CSP with script hashes"
+ok "https://doc.$DOMAIN/ is up with its CSP"
 
 if tofu plan -input=false -detailed-exitcode -lock=false >/dev/null; then
   ok "tofu plan shows no changes"
@@ -205,4 +210,4 @@ else
 fi
 
 echo
-echo "Done: https://app.$DOMAIN and https://$DOMAIN are live. Next: open https://app.$DOMAIN on the iPhone."
+echo "Done: https://app.$DOMAIN, https://$DOMAIN and https://doc.$DOMAIN are live. Next: open https://app.$DOMAIN on the iPhone."

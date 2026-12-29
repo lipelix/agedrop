@@ -1,32 +1,79 @@
-// agedrop.dev: the envelope flap opens as the back of the envelope scrolls into view.
+// The filter over the cipher: "Look as" says whose key it is, and it can be dragged to read the rest.
 (() => {
-  const back = document.querySelector(".js-back");
-  const scene = back && back.closest(".opening");
-  if (!back || !scene) return;
-  if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const cipher = document.querySelector(".js-cipher");
+  const look = document.querySelector(".js-look");
+  if (!cipher || !look) return;
 
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const rect = back.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const start = vh * 0.95;
-    const end = vh * 0.35;
-    const raw = (start - rect.top) / (start - end);
-    const p = Math.min(1, Math.max(0, raw));
-    const eased = 1 - Math.pow(1 - p, 3);
-    scene.style.setProperty("--p", eased.toFixed(3));
-    back.classList.toggle("is-closed", eased < 0.5);
+  const filter = cipher.querySelector(".js-filter");
+  const says = look.querySelector(".js-says");
+  const buttons = [...look.querySelectorAll("button")];
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clear = filter.textContent;
+  const noise = cipher.querySelector(".cipher__red").textContent;
+  const views = {
+    agent: {
+      text: noise,
+      says: "The agent wrote the request. All it can read back is ciphertext.",
+    },
+    you: {
+      text: clear.replace("for server", "for owners"),
+      says: "You sealed the value. An owner’s key can open it again.",
+    },
+    server: { text: clear, says: "The server’s own key opens the file." },
   };
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
+
+  const home = () => {
+    cipher.style.removeProperty("--x");
+    cipher.style.removeProperty("--y");
   };
-  update();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+
+  const show = (who) => {
+    cipher.dataset.who = who;
+    filter.textContent = views[who].text;
+    says.textContent = views[who].says;
+    cipher.classList.remove("is-closed");
+  };
+
+  let closing;
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      window.clearTimeout(closing);
+      home();
+      if (still.matches) {
+        show(button.value);
+        return;
+      }
+      cipher.classList.add("is-closed");
+      closing = window.setTimeout(() => show(button.value), 200);
+    });
+  });
+
+  const follow = (event) => {
+    const box = cipher.getBoundingClientRect();
+    cipher.style.setProperty("--x", `${event.clientX - box.left}px`);
+    cipher.style.setProperty("--y", `${event.clientY - box.top}px`);
+  };
+  cipher.addEventListener("pointerdown", (event) => {
+    cipher.classList.add("is-held");
+    cipher.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse") follow(event); // a finger may only be scrolling the page past
+  });
+  cipher.addEventListener("pointermove", (event) => {
+    if (cipher.classList.contains("is-held")) follow(event);
+  });
+  cipher.addEventListener("pointerup", (event) => {
+    cipher.classList.remove("is-held");
+    follow(event);
+  });
+  cipher.addEventListener("pointercancel", () => {
+    cipher.classList.remove("is-held");
+    home();
+  });
+  window.addEventListener("resize", home);
+
+  look.hidden = false;
 })();
 
 // Theme switch: light and dark pin the scheme, auto follows the system.
@@ -36,7 +83,14 @@
   if (!radios.length) return;
   const metas = document.querySelectorAll('meta[name="theme-color"]');
   const metaDefaults = [...metas].map((m) => m.getAttribute("media"));
+  const pinMetas = (value) => {
+    metas.forEach((m, i) => {
+      if (value === "auto") m.setAttribute("media", metaDefaults[i]);
+      else m.setAttribute("media", metaDefaults[i].includes(value) ? "all" : "not all");
+    });
+  };
   const current = root.dataset.theme || "auto";
+  pinMetas(current);
   radios.forEach((r) => {
     r.checked = r.value === current;
     r.addEventListener("change", () => {
@@ -50,10 +104,7 @@
       } catch {
         /* storage blocked: the choice lasts for this page view */
       }
-      metas.forEach((m, i) => {
-        if (value === "auto") m.setAttribute("media", metaDefaults[i]);
-        else m.setAttribute("media", metaDefaults[i].includes(value) ? "all" : "not all");
-      });
+      pinMetas(value);
     });
   });
 })();

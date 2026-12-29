@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS with a small vanilla JS file in `site/`, no build step. Live at agedrop.dev on Cloudflare Pages.
+Landing page: static HTML/CSS with a small vanilla JS file in `site/`, no build step. Live at agedrop.dev on Cloudflare Pages. Documentation: the Markdown in `docs/`, built by VitePress with a CSS theme in `docs/.vitepress/`, for doc.agedrop.dev.
 
 ## Users
 
@@ -32,7 +32,7 @@ CLI on laptop, server and CI (`add`, `request`, `fulfil`, `ls`, `pull`, `exec`, 
 - Non-goals: protection from processes running as the same OS user, read audit, dynamic credentials.
 - Anyone with push access can replace (not read) a secret; mitigated by branch protection and signed commits.
 - No paid plans and no pricing (decided 2026-11-14). agedrop is a free, open-source core; the page must not show prices or planned paid tiers.
-- User documentation is Markdown in `docs/`, read on GitHub. The page links to it.
+- User documentation is Markdown in `docs/`, read on GitHub and on doc.agedrop.dev, which is built from the same files.
 
 ## Brand Commitments
 

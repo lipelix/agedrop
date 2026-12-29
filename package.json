@@ -57,7 +57,10 @@
     "test": "vitest run",
     "build:web": "vite build --config web/vite.config.ts",
     "dev:web": "vite --config web/vite.config.ts",
-    "test:web": "playwright test"
+    "test:web": "playwright test",
+    "build:docs": "vitepress build docs",
+    "dev:docs": "vitepress dev docs",
+    "preview:docs": "vitepress preview docs"
   },
   "dependencies": {
     "age-encryption": "^0.3.1",
@@ -65,6 +68,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/google-sans-code": "^6.0.1",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
     "@playwright/test": "^1.65.1",
     "@scure/base": "^2.4.0",
     "@types/node": "^22.20.5",
@@ -74,6 +79,12 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",
+    "vitepress": "^1.6.4",
     "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "vitepress": {
+      "vite": "^6.4.6"
+    }
   }
 }

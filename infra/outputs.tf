@@ -13,3 +13,11 @@ output "site_url" {
 output "site_pages_subdomain" {
   value = cloudflare_pages_project.site.subdomain
 }
+
+output "docs_url" {
+  value = "https://${local.docs_host}"
+}
+
+output "docs_pages_subdomain" {
+  value = cloudflare_pages_project.docs.subdomain
+}

@@ -519,3 +519,43 @@ is pushed. dotenvx ships `protect` / `precommit` for this. Item #23 of plan #21.
 OpenTofu state encryption (`pbkdf2` + `aes_gcm`, enforced for state and plans). `bootstrap.sh` no longer logs in
 anywhere: it sources the gitignored `infra/local.env` (the bucket's keys, the bucket, the passphrase) and takes the
 account from the zone, as before.
+
+## 2026-12-29 — A documentation site on doc.agedrop.dev, built from the same Markdown
+
+**Context.** The user documentation is Markdown in `docs/`. On GitHub it has no search, no list of pages beside the
+text, and it sits next to files that are for contributors.
+
+**Decision.**
+- **VitePress 1.6**, a development dependency. It takes plain Markdown, has a local search with no service behind it,
+  and checks links. 2.0 is still an alpha.
+- **One source.** The site is built from `docs/`, `SPEC.md` and `CHANGELOG.md` where they are. The files carry no
+  front matter and no VitePress syntax, so GitHub shows them as before. What only the site needs is in
+  `docs/.vitepress/`: the pages, their order and descriptions (`pages.ts`), and where a relative link leads
+  (`links.ts`): to a page of the site, or to GitHub for a file that is not on it. Heading anchors follow GitHub's
+  rules, so `#fragment` links work in both places. `test/docs.test.ts` checks every link and anchor.
+- **No diagram library in the browser.** GitHub draws the Mermaid block in `requests.md`. For the site
+  `sequence.ts` turns it into a list at build time, laid out as lanes and arrows by CSS and left a list on a phone.
+  It knows the few statements the docs use and fails the build on any other.
+- **A third Pages project, `agedrop-docs`**, uploaded from CI like the other two
+  (`.github/workflows/deploy-docs.yml`), with the same token.
+- **A CSP without `'unsafe-inline'`.** `headers.ts` writes `_headers` after each build, with the hashes of the inline
+  scripts VitePress puts in the pages. Code colours are classes instead of style attributes, and the two style
+  attributes VitePress writes itself are removed. A style attribute that comes back fails the build. The site loads
+  nothing from another host; its fonts come from npm packages.
+- **The look is the landing page's**, in CSS only: no replaced VitePress components, so an update stays a version bump.
+
+## 2026-12-29 — A new look for the landing page and the documentation: two inks
+
+**Context.** The envelope look of the landing page was a month old and the documentation had just copied it. The owner
+wanted something newer for both and picked one of three variants.
+
+**Decision.**
+- **Two inks.** Red is whoever may read, cyan is whoever may not and everything public; where they overlap they turn
+  to ink. The landing page opens with a cipher in both inks and a filter that shows it as the agent, the owner or the
+  server sees it. `DESIGN.md` describes the system.
+- **Fonts.** Host Grotesk for text, Google Sans Code for code, on a pale ground instead of a dark one.
+- **Code examples on the landing page** are the ones from the documentation (`myapp/prod`), and the output shown is
+  what the CLI prints.
+- **Fonts are files, never `data:` URLs.** Vite inlines small ones into the CSS, where the documentation's CSP blocks
+  them; the build turns that off and fails if one comes back.
+- **The web app keeps its look for now.**

@@ -19,5 +19,5 @@
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["src", "test", "web", "e2e", "*.config.ts"]
+  "include": ["src", "test", "web", "e2e", "docs/.vitepress/**/*.ts", "*.config.ts"]
 }
