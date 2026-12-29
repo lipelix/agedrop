@@ -21,7 +21,7 @@ Secrets are managed with agedrop. Never ask for a value, read one or write one y
   `--generate "openssl rand -base64 32"`. Do not run that command yourself.
 - Then push, tell me the request id, and carry on with work that does not need the value.
 - Read the secret from its environment variable in code. Never run `agedrop pull` or `age -d`.
-- Rules in full: https://github.com/lipelix/agedrop/blob/main/docs/agents.md
+- Rules in full: https://doc.agedrop.dev/agents
 ```
 
 ## Rules

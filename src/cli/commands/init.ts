@@ -72,7 +72,7 @@ agedrop keygen <name> --kind owner
       if (!isValidRecipientName(owner)) {
         throw new UsageError(`invalid recipient name "${owner}": use [a-z0-9][a-z0-9_-]*`);
       }
-      const config = `# agedrop repository, format: https://agedrop.dev (SPEC.md)
+      const config = `# agedrop repository, format: https://doc.agedrop.dev/spec
 version = 0
 
 [recipients]

@@ -42,7 +42,7 @@ agents request and never see values.
 commands:
 ${COMMANDS.map((c) => `  ${c.name.padEnd(width)}  ${c.summary}`).join("\n")}
 
-Run agedrop <command> --help for details. Spec: https://agedrop.dev
+Run agedrop <command> --help for details. Docs: https://doc.agedrop.dev
 `;
 }
 

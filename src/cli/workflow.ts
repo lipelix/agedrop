@@ -8,7 +8,7 @@ export function githubWorkflow(version: string): string {
 #   ntfy:     AGEDROP_NTFY_URL (https://ntfy.sh/<topic>), AGEDROP_NTFY_TOKEN (optional)
 #   webhook:  AGEDROP_WEBHOOK_URL, AGEDROP_WEBHOOK_SECRET (optional)
 #   Web Push: AGEDROP_WEBPUSH_SUBSCRIPTIONS, AGEDROP_VAPID_PRIVATE_KEY, AGEDROP_VAPID_SUBJECT
-# Recipes: https://github.com/lipelix/agedrop/blob/main/docs/notifications.md
+# Recipes: https://doc.agedrop.dev/notifications
 name: agedrop requests
 
 on:
@@ -60,7 +60,7 @@ export const CHECK_WORKFLOW_PATH = ".github/workflows/agedrop-check.yml";
 export function checkWorkflow(version: string): string {
   return `# Written by agedrop init --ci github: refuses commits with plaintext under secrets/,
 # an age private key or an unignored .env file, also those made with git commit --no-verify
-# or on GitHub's web pages. Spec: https://agedrop.dev (SPEC.md, check --staged)
+# or on GitHub's web pages. Details: https://doc.agedrop.dev/cli#check
 name: agedrop check
 
 on:
