@@ -12,7 +12,7 @@ sequenceDiagram
     participant S as Server
     A->>G: agedrop request, commit, push
     G-->>Y: notification (optional)
-    Y->>G: agedrop fulfil, push
+    Y->>G: agedrop fulfill, push
     Note over G: the encrypted value replaces the request
     S->>G: git pull
     S->>S: agedrop exec: decrypt and run
@@ -69,7 +69,7 @@ that makes one**, and you run it. You need not work out the format, and the agen
 The agent only stores the text. Nothing runs until you answer:
 
 ```console
-$ agedrop fulfil ayvwq2xd
+$ agedrop fulfill ayvwq2xd
 request ayvwq2xd: myapp/prod/SESSION_SECRET
   reason:       Signs login cookies; any random value works
   requested by: coding agent on 2026-12-29T12:29:02.000Z
@@ -78,14 +78,14 @@ request ayvwq2xd: myapp/prod/SESSION_SECRET
 run the generate command above? [y/N] y
 agedrop: removed the trailing newline from SESSION_SECRET, as $(…) does
 added secrets/myapp/prod/SESSION_SECRET.age and closed requests/ayvwq2xd.toml
-committed ab286f6: chore(secrets): fulfil myapp/prod/SESSION_SECRET (request ayvwq2xd)
+committed ab286f6: chore(secrets): fulfill myapp/prod/SESSION_SECRET (request ayvwq2xd)
 next: git push
 ```
 
 - **`y`** runs the command on your machine. What it prints to standard output becomes the value. It is encrypted
   without being shown.
 - **Anything else** skips the command and asks you to type or paste a value.
-- **`agedrop fulfil <id> --generate`** runs the command without asking, for use in a script.
+- **`agedrop fulfill <id> --generate`** runs the command without asking, for use in a script.
 - If the command fails or prints nothing, nothing is written and the request stays open.
 
 ### Read the command first
@@ -117,15 +117,15 @@ agedrop exec myapp/prod -- \
 
 ## Answer a request
 
-**On the command line.** `agedrop requests` lists what is open, and `agedrop fulfil <id>` answers. It needs no private
+**On the command line.** `agedrop requests` lists what is open, and `agedrop fulfill <id>` answers. It needs no private
 key. Without a `generate` command it asks for the value and does not show what you type. You can also pipe the value
 in, which suits files:
 
 ```sh
-agedrop fulfil dsftbzsd < downloaded-key.txt
+agedrop fulfill dsftbzsd < downloaded-key.txt
 ```
 
-`fulfil` makes one commit that adds the encrypted value and deletes the request. It does not push, so run `git push`.
+`fulfill` makes one commit that adds the encrypted value and deletes the request. It does not push, so run `git push`.
 
 **In the browser.** Open the request at [app.agedrop.dev](web-ui.md) and enter the value. The page shows the `generate`
 command as *Suggested command* but never runs it, since a web page cannot run a shell command. Run it yourself and

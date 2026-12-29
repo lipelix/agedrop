@@ -1,5 +1,5 @@
 /**
- * agedrop web UI (SPEC.md § Web UI): inventory, add or replace, fulfil requests, and read values after an
+ * agedrop web UI (SPEC.md § Web UI): inventory, add or replace, fulfill requests, and read values after an
  * owner passkey unlock, with no backend.
  * Routes live in the URL hash so any static host can serve the page.
  */
@@ -53,7 +53,7 @@ type Route =
   | { page: "inventory" }
   | { page: "add"; scope?: string; name?: string }
   | { page: "requests" }
-  | { page: "fulfil"; id: string; repo?: string }
+  | { page: "fulfill"; id: string; repo?: string }
   | { page: "owner" }
   | { page: "owner-setup" }
   | { page: "repositories"; add?: string; next?: string };
@@ -74,7 +74,7 @@ function route(): Route {
   if (parts[0] === "requests" && parts[1] !== undefined) {
     // A notification links to #/requests/<id>?repo=<owner/name> (SPEC.md § Notifications).
     const repo = params.get("repo") ?? undefined;
-    return { page: "fulfil", id: parts[1], ...(repo === undefined ? {} : { repo }) };
+    return { page: "fulfill", id: parts[1], ...(repo === undefined ? {} : { repo }) };
   }
   if (parts[0] === "requests") return { page: "requests" };
   if (parts[0] === "owner" && parts[1] === "setup") return { page: "owner-setup" };
@@ -121,7 +121,7 @@ async function render(): Promise<void> {
     return;
   }
   const wanted = route();
-  if (wanted.page === "fulfil" && wanted.repo !== undefined && !isOpen(wanted.repo)) {
+  if (wanted.page === "fulfill" && wanted.repo !== undefined && !isOpen(wanted.repo)) {
     // A notification's link names its repository: one this device is signed in to opens by itself.
     const other = findSession(wanted.repo);
     if (other !== undefined) {
@@ -175,7 +175,7 @@ async function render(): Promise<void> {
     );
   } else if (current.page === "add") page = addView(snapshot, current.scope, current.name);
   else if (current.page === "requests") page = requestsView(snapshot);
-  else if (current.page === "fulfil") page = fulfilView(snapshot, current.id, current.repo);
+  else if (current.page === "fulfill") page = fulfillView(snapshot, current.id, current.repo);
   else if (current.page === "owner") page = ownerView(ownerContext(snapshot));
   else if (current.page === "owner-setup") page = setupView(ownerContext(snapshot));
   else page = inventoryView(snapshot);
@@ -350,7 +350,7 @@ function shell(current: Route, page: Node, showFlash = true): HTMLElement {
         tab(
           "#/requests",
           "Requests",
-          current.page === "requests" || current.page === "fulfil",
+          current.page === "requests" || current.page === "fulfill",
           open,
         ),
         tab(
@@ -405,7 +405,7 @@ function notice(): HTMLElement | null {
 function signInView(): HTMLElement {
   const current = route();
   const linked =
-    current.page === "fulfil" ? current.repo : current.page === "repositories" ? current.add : "";
+    current.page === "fulfill" ? current.repo : current.page === "repositories" ? current.add : "";
   return h(
     "div",
     { class: "signin-wrap" },
@@ -414,7 +414,7 @@ function signInView(): HTMLElement {
       repository: linked ?? "",
       error: state.error,
       done: () => {
-        // A notification's link stays in the hash, so its fulfil form opens after sign-in.
+        // A notification's link stays in the hash, so its fulfill form opens after sign-in.
         if (current.page === "repositories") go(`#${current.next ?? "/"}`);
         else void render();
       },
@@ -956,7 +956,7 @@ function inventoryView(snapshot: Snapshot): HTMLElement {
   );
 }
 
-// ------------------------------------------------------------------------------------- add / fulfil
+// ------------------------------------------------------------------------------------- add / fulfill
 
 interface WriteFormOptions {
   readonly snapshot: Snapshot;
@@ -1165,7 +1165,7 @@ function requestsView(snapshot: Snapshot): HTMLElement {
   );
 }
 
-function fulfilView(snapshot: Snapshot, id: string, repo?: string): HTMLElement {
+function fulfillView(snapshot: Snapshot, id: string, repo?: string): HTMLElement {
   const signedIn = state.session?.repository ?? "";
   if (repo !== undefined && !isOpen(repo)) {
     const add = new URLSearchParams({ add: repo, next: `/requests/${id}?repo=${repo}` });
@@ -1176,7 +1176,7 @@ function fulfilView(snapshot: Snapshot, id: string, repo?: string): HTMLElement 
       h(
         "p",
         {},
-        `This link is for request ${id} in ${repo}, and this device is not signed in to it. Add it to fulfil the request; ${signedIn} stays signed in.`,
+        `This link is for request ${id} in ${repo}, and this device is not signed in to it. Add it to fulfill the request; ${signedIn} stays signed in.`,
       ),
       h("a", { class: "button", href: `#/repositories?${add.toString()}` }, `Add ${repo}`),
     );
@@ -1200,7 +1200,7 @@ function fulfilView(snapshot: Snapshot, id: string, repo?: string): HTMLElement 
   );
   return h(
     "section",
-    { class: "panel fulfil" },
+    { class: "panel fulfill" },
     h("p", { class: "eyebrow" }, `Request ${request.id}`),
     h(
       "h1",

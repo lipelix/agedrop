@@ -66,7 +66,7 @@ test("the token hint names the repository to pick on GitHub", async ({ page }) =
   expect(link.searchParams.get("target_name")).toBe("some-org");
 });
 
-test("fulfils a request: one commit, age decrypts it on the host, no plaintext on the wire", async ({
+test("fulfills a request: one commit, age decrypts it on the host, no plaintext on the wire", async ({
   page,
 }) => {
   const { github, miniIdentity } = await webFixture();
@@ -86,7 +86,7 @@ test("fulfils a request: one commit, age decrypts it on the host, no plaintext o
   await page.getByRole("button", { name: "Encrypt, commit and close request" }).click();
 
   await expect(page.getByRole("status")).toContainText(
-    "chore(secrets): fulfil mini/hq/VAPID_PRIVATE_KEY (request k7mq2xpa)",
+    "chore(secrets): fulfill mini/hq/VAPID_PRIVATE_KEY (request k7mq2xpa)",
   );
   await expect(page.getByText("Nothing is waiting.")).toBeVisible();
 
@@ -290,7 +290,7 @@ test("says that an agedrop.toml without scopes defines none", async ({ page }) =
   await expect(page.getByRole("region", { name: /not set up/ })).toHaveCount(0);
 });
 
-test("a notification's link fills in the repository and opens the fulfil form after sign-in", async ({
+test("a notification's link fills in the repository and opens the fulfill form after sign-in", async ({
   page,
 }) => {
   const { github } = await webFixture();

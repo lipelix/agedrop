@@ -5,14 +5,14 @@ holders of a private key can read one, and an AI agent can ask for a secret with
 
 - **No backend.** The git repository is the only storage. History, backup and change audit come from git.
 - **Writes need public keys only.** Add or replace a secret from a laptop, CI or a phone without any private key.
-- **Agents ask, humans answer.** An agent commits a request. You fulfil it, and the value is encrypted straight to
+- **Agents ask, humans answer.** An agent commits a request. You fulfill it, and the value is encrypted straight to
   the machines that use it. The agent never receives it.
 - **No lock-in.** Each secret is its own armored age file, and every file decrypts with the stock `age` CLI.
 
 **[Documentation](https://doc.agedrop.dev)** · [Getting started](https://doc.agedrop.dev/getting-started) ·
 [Commands](https://doc.agedrop.dev/cli) · [Web UI](https://app.agedrop.dev)
 
-Status: **v0.1, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
+Status: **v0.2, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
 
 ## How it works
 
@@ -77,13 +77,13 @@ agedrop request myapp/dev SESSION_SECRET \
 git add requests && git commit -m "chore(secrets): request SESSION_SECRET" && git push
 ```
 
-You answer it with `agedrop fulfil <id>` or in the web UI. The value is encrypted straight to the machines that use it,
+You answer it with `agedrop fulfill <id>` or in the web UI. The value is encrypted straight to the machines that use it,
 and the agent never sees it.
 
 **What is `--generate`?** Some secrets already exist somewhere, like an API key from a provider. You paste those. Others
 only have to be random and in the right format, like this cookie-signing key. For these, the agent can suggest the
-command that makes one. It does not run it, because it would then know the value. `agedrop fulfil` shows you the command
-and asks; if you say yes, it runs on your machine and the output is encrypted without being shown. Leave `--generate` out
+command that makes one. It does not run it, because it would then know the value. `agedrop fulfill` shows you the
+command and asks; if you say yes, it runs on your machine and the output is encrypted without being shown. Leave `--generate` out
 when the value comes from somebody else.
 
 - [Requests](https://doc.agedrop.dev/requests) has every field, and which commands are safe to accept.
@@ -115,7 +115,7 @@ passkey ([Owner passkey](https://doc.agedrop.dev/owner-passkey)).
 | `add <scope> <NAME>`                       | no                  | encrypts a value from stdin to the scope's recipients       |
 | `request <scope> <NAME> --reason …`        | no                  | files a request for a secret                                |
 | `requests [scope]`                         | no                  | lists open requests                                         |
-| `fulfil <id>`                              | no                  | encrypts the value and closes the request in one commit     |
+| `fulfill <id>`                             | no                  | encrypts the value and closes the request in one commit     |
 | `notify [id…]`                             | no                  | tells a human about new requests                            |
 | `ls [scope]`                               | no                  | lists secrets, last change, stale encryption, open requests |
 | `check`                                    | no                  | validates layout, names and lock fingerprints (for CI)      |
@@ -139,7 +139,7 @@ Every option is in the [command reference](https://doc.agedrop.dev/cli) and in `
 - **Removing a recipient does not revoke history.** Old commits stay readable with the removed key. Rotate the
   values that key could read; `rekey` lists them.
 - **Requests are untrusted input.** A request's reason is a claim, and its `generate` command was written by the
-  requester. `fulfil` runs it only after you confirm, so
+  requester. `fulfill` runs it only after you confirm, so
   [read it first](https://doc.agedrop.dev/requests#read-the-command-first).
 - **Redaction is hygiene, not isolation.** `exec --redact` keeps values out of a command's output; the command still
   has them and can send them elsewhere.

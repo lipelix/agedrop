@@ -24,11 +24,11 @@ No backend at all: git is the only storage. Writes need public keys only. An age
 
 ## Operating Context
 
-CLI on laptop, server and CI (`add`, `request`, `fulfil`, `ls`, `pull`, `exec`, `rekey`, `check`), a static web UI at app.agedrop.dev for adding secrets and answering requests from any device (built in `web/`), where an owner can also read values with a passkey-wrapped identity, request files committed by agents, notifications via the user's own CI.
+CLI on laptop, server and CI (`add`, `request`, `fulfill`, `ls`, `pull`, `exec`, `rekey`, `check`), a static web UI at app.agedrop.dev for adding secrets and answering requests from any device (built in `web/`), where an owner can also read values with a passkey-wrapped identity, request files committed by agents, notifications via the user's own CI.
 
 ## Capabilities and Constraints
 
-- Status: v0.1 is released on npm and usable. The format spec is draft v0 and may change before v1; the page says so.
+- Status: v0.2 is released on npm and usable. The format spec is draft v0 and may change before v1; the page says so.
 - Non-goals: protection from processes running as the same OS user, read audit, dynamic credentials.
 - Anyone with push access can replace (not read) a secret; mitigated by branch protection and signed commits.
 - No paid plans and no pricing (decided 2026-11-14). agedrop is a free, open-source core; the page must not show prices or planned paid tiers.

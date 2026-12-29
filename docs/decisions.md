@@ -559,3 +559,17 @@ wanted something newer for both and picked one of three variants.
 - **Fonts are files, never `data:` URLs.** Vite inlines small ones into the CSS, where the documentation's CSP blocks
   them; the build turns that off and fails if one comes back.
 - **The web app keeps its look for now.**
+
+## 2026-12-29 — `fulfil` becomes `fulfill`
+
+**Context.** 0.1.0 has the British spelling. The first reader of the documentation site took it for a typo, and
+`agedrop fulfill` failed with "unknown command". Most developers know the American one, also from the APIs they use.
+
+**Decision.**
+- **The command is `agedrop fulfill`**, in the CLI, the format document, the documentation, the web app and the commit
+  message it writes. Nothing reads that message, so old commits need no change.
+- **`fulfil` stays as an alias** without a warning, so scripts and instructions written for 0.1.0 keep working. The list
+  of commands shows only the new name.
+- **It is merged together with the next release.** The sites deploy from `main`, and they must not teach a command that
+  the version on npm does not have.
+- Entries above and the 0.1.0 notes in the changelog keep the old spelling.

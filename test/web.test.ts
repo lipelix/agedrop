@@ -99,7 +99,7 @@ describe("web snapshot", () => {
 });
 
 describe("web writes", () => {
-  it("fulfils a request in one commit that age decrypts on the target host", async () => {
+  it("fulfills a request in one commit that age decrypts on the target host", async () => {
     const { github, miniIdentity, ownerIdentity } = await webFixture();
     const client = clientFor(github);
     const snapshot = await loadSnapshot(client);
@@ -113,7 +113,7 @@ describe("web writes", () => {
     });
 
     expect(result.message).toBe(
-      "chore(secrets): fulfil mini/hq/VAPID_PRIVATE_KEY (request k7mq2xpa)",
+      "chore(secrets): fulfill mini/hq/VAPID_PRIVATE_KEY (request k7mq2xpa)",
     );
     const last = github.commits.at(-1);
     expect([...(last?.changed ?? [])].sort()).toEqual([

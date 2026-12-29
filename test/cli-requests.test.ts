@@ -76,12 +76,12 @@ describe("agedrop requests", () => {
   });
 });
 
-describe("agedrop fulfil", () => {
+describe("agedrop fulfill", () => {
   it("works outside git and with --no-commit", async () => {
     await withTempDir(async (dir) => {
       const keys = await makeRepo(dir);
       const id = await fileRequest(dir);
-      const result = await runCli(["fulfil", id], { cwd: dir, home: dir, stdin: "v1" });
+      const result = await runCli(["fulfill", id], { cwd: dir, home: dir, stdin: "v1" });
       expect(result.code, result.stderr).toBe(0);
       expect(result.stderr).toContain("not in a git work tree: nothing committed");
       expect(await exists(join(dir, "requests", `${id}.toml`))).toBe(false);
@@ -89,7 +89,7 @@ describe("agedrop fulfil", () => {
       expect(await decryptSecretText(armored, [keys.host])).toBe("v1");
 
       const again = await fileRequest(dir);
-      const replaced = await runCli(["fulfil", again, "--no-commit"], {
+      const replaced = await runCli(["fulfill", again, "--no-commit"], {
         cwd: dir,
         home: dir,
         stdin: "v2",
@@ -100,17 +100,28 @@ describe("agedrop fulfil", () => {
     });
   });
 
+  it("also runs as fulfil, its name in 0.1.0", async () => {
+    await withTempDir(async (dir) => {
+      const keys = await makeRepo(dir);
+      const id = await fileRequest(dir);
+      const result = await runCli(["fulfil", id], { cwd: dir, home: dir, stdin: "v1" });
+      expect(result.code, result.stderr).toBe(0);
+      const armored = await readFile(join(dir, "secrets/host/app/API_KEY.age"), "utf8");
+      expect(await decryptSecretText(armored, [keys.host])).toBe("v1");
+    });
+  });
+
   it("fails without writing on a bad id, an empty value or a missing hint", async () => {
     await withTempDir(async (dir) => {
       await makeRepo(dir);
       const id = await fileRequest(dir);
       for (const [argv, stdin, code, message] of [
-        [["fulfil"], "", 2, "missing <id>"],
-        [["fulfil", "../x"], "", 2, "invalid request id"],
-        [["fulfil", "zzzzzzzz"], "", 1, "no open request zzzzzzzz"],
-        [["fulfil", id, "value"], "", 2, "never from arguments"],
-        [["fulfil", id], "", 1, "empty value"],
-        [["fulfil", id, "--generate"], "", 1, "has no generate hint"],
+        [["fulfill"], "", 2, "missing <id>"],
+        [["fulfill", "../x"], "", 2, "invalid request id"],
+        [["fulfill", "zzzzzzzz"], "", 1, "no open request zzzzzzzz"],
+        [["fulfill", id, "value"], "", 2, "never from arguments"],
+        [["fulfill", id], "", 1, "empty value"],
+        [["fulfill", id, "--generate"], "", 1, "has no generate hint"],
       ] as const) {
         const result = await runCli([...argv], { cwd: dir, home: dir, stdin });
         expect(result.code, argv.join(" ")).toBe(code);
@@ -124,7 +135,7 @@ describe("agedrop fulfil", () => {
   it("asks before running a generate hint from a terminal", async () => {
     await withTempDir(async (dir) => {
       const keys = await makeRepo(dir);
-      const fulfilFromTty = async (id: string, answers: string[]): Promise<string> => {
+      const fulfillFromTty = async (id: string, answers: string[]): Promise<string> => {
         const stdin = Object.assign(new PassThrough(), {
           isTTY: true,
           setRawMode: () => stdin,
@@ -138,7 +149,7 @@ describe("agedrop fulfil", () => {
           stdout: { write: () => true },
           stderr: { write: (chunk) => (stderr += String(chunk)) },
         };
-        const done = runCommand(["fulfil", id, "--no-commit"], ctx);
+        const done = runCommand(["fulfill", id, "--no-commit"], ctx);
         let prompts = 0;
         for (const answer of answers) {
           await vi.waitFor(() => {
@@ -157,14 +168,14 @@ describe("agedrop fulfil", () => {
 
       // An env-style value loses the generated trailing newline, as with $(…).
       let id = await fileRequest(dir, ["--generate", "printf 'generated\\n\\n'"]);
-      let stderr = await fulfilFromTty(id, ["y\r"]);
+      let stderr = await fulfillFromTty(id, ["y\r"]);
       expect(stderr).toContain("generate:     printf 'generated\\n\\n'");
       expect(stderr).not.toContain("ends with a newline");
       expect(stderr).toContain("run the generate command above? [y/N] y\n");
       expect(await read()).toBe("generated");
 
       id = await fileRequest(dir, ["--generate", "printf generated"]);
-      stderr = await fulfilFromTty(id, ["n\r", "typed\r"]);
+      stderr = await fulfillFromTty(id, ["n\r", "typed\r"]);
       expect(stderr).not.toContain("typed");
       expect(await read()).toBe("typed");
     });

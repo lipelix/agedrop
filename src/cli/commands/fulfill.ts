@@ -12,10 +12,11 @@ import { readHiddenLine } from "../input.js";
 import { openRepository, scopeOf } from "../repo.js";
 import { prepareValue, readValue, storeSecret } from "../store.js";
 
-export const fulfil: Command = {
-  name: "fulfil",
+export const fulfill: Command = {
+  name: "fulfill",
+  aliases: ["fulfil"],
   summary: "answer a request: encrypt the value and close the request in one commit",
-  help: `usage: agedrop fulfil <id> [--generate] [--no-commit] [--repo <dir>] [< value]
+  help: `usage: agedrop fulfill <id> [--generate] [--no-commit] [--repo <dir>] [< value]
 
 Shows request <id>, reads the value like agedrop add (stdin, or one hidden
 line from a terminal), writes secrets/<scope>/<NAME>.age and agedrop.lock,
@@ -69,7 +70,7 @@ the value and does not push.
       return 0;
     }
     const paths = [secret, LOCK_FILE, ...(tracked ? [file] : [])];
-    const message = `chore(secrets): fulfil ${request.scope}/${request.name} (request ${id})`;
+    const message = `chore(secrets): fulfill ${request.scope}/${request.name} (request ${id})`;
     try {
       const commit = await commitPaths(repo.root, paths, message);
       note(ctx, `committed ${commit}: ${message}\nnext: git push`);

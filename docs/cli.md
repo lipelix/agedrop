@@ -7,7 +7,7 @@
 | --- | --- | --- | --- |
 | [`init`](#init) | [`add`](#add) | [`exec`](#exec) | [`ls`](#ls) |
 | [`keygen`](#keygen) | [`request`](#request) | [`pull`](#pull) | [`requests`](#requests) |
-| [`protect`](#protect) | [`fulfil`](#fulfil) | [`rekey`](#rekey) (owner) | [`check`](#check) |
+| [`protect`](#protect) | [`fulfill`](#fulfill) | [`rekey`](#rekey) (owner) | [`check`](#check) |
 | | [`notify`](#notify) | | |
 
 ## Common to all commands
@@ -134,14 +134,14 @@ agedrop requests [scope] [--json]
 
 Lists the open requests, in one scope and the scopes below it, or all. `--json` also shows the `generate` commands.
 
-## fulfil
+## fulfill
 
 ```
-agedrop fulfil <id> [--generate] [--no-commit]
+agedrop fulfill <id> [--generate] [--no-commit]
 ```
 
 Answers a request: shows it, takes the value, encrypts it, deletes the request, and commits exactly those files. It
-does not push.
+does not push. `agedrop fulfil`, the only spelling in version 0.1.0, does the same.
 
 The value comes from standard input, or from a hidden prompt. When the request has a `generate` command and you are at
 a terminal, it first asks whether to run that command.

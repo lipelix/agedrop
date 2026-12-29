@@ -82,7 +82,7 @@ SESSION_SECRET
               <a class="btn" href="https://doc.agedrop.dev/getting-started">Get started</a>
               <a class="btn btn--line" href="https://github.com/lipelix/agedrop">Follow on GitHub</a>
             </div>
-            <p class="intro__meta">Version 0.1 on npm, draft spec v0. MIT licensed. Decrypts with the stock <code>age</code> CLI.</p>
+            <p class="intro__meta">Version 0.2 on npm, draft spec v0. MIT licensed. Decrypts with the stock <code>age</code> CLI.</p>
           </div>
         </div>
       </section>
@@ -101,7 +101,7 @@ SESSION_SECRET
           <li class="run run--you">
             <h3>You answer</h3>
             <pre tabindex="0" aria-label="Terminal: you answer"><code><span class="cm"># from a laptop or your phone</span>
-<span class="pr">$</span> <span class="cd">agedrop fulfil</span> ayvwq2xd
+<span class="pr">$</span> <span class="cd">agedrop fulfill</span> ayvwq2xd
 <span class="ou">value for myapp/prod/SESSION_SECRET:</span>
 <span class="ou">added secrets/myapp/prod/</span>
 <span class="ou">  SESSION_SECRET.age</span></code></pre>
@@ -170,7 +170,7 @@ SESSION_SECRET
               <h3>You answer it</h3>
               <p>Accept the suggested command, or paste a value in the CLI or on a static web page. It is encrypted on your device to the scope's public keys, and the same commit deletes the request. Writing needs no private key at all, so CI and teammates can add secrets too.</p>
             </div>
-            <pre tabindex="0" aria-label="Example: you answer it"><code><span class="pr">$</span> <span class="cd">agedrop fulfil</span> ayvwq2xd
+            <pre tabindex="0" aria-label="Example: you answer it"><code><span class="pr">$</span> <span class="cd">agedrop fulfill</span> ayvwq2xd
 <span class="ou">  generate:  openssl rand -base64 32</span>
 <span class="ou">run the generate command above? [y/N]</span> y
 <span class="ou">added secrets/myapp/prod/SESSION_SECRET.age</span>
@@ -231,7 +231,7 @@ SESSION_SECRET
         <div class="free__what">
           <h3>What you get</h3>
           <ul>
-            <li>CLI: add, request, fulfil, pull, exec, rekey</li>
+            <li>CLI: add, request, fulfill, pull, exec, rekey</li>
             <li><a href="https://app.agedrop.dev">Static web UI</a> to answer requests from any device</li>
             <li>Unlimited secrets, machines and people</li>
             <li>Request alerts through your own CI (ntfy, webhook)</li>
@@ -288,7 +288,7 @@ SESSION_SECRET
           <details>
             <summary>Can I use it today?</summary>
             <p>
-              Yes. Version 0.1 has the CLI, requests, rekey and the web UI. Install it with
+              Yes. Version 0.2 has the CLI, requests, rekey and the web UI. Install it with
               <code>npm install -g agedrop</code> and follow
               <a href="https://doc.agedrop.dev/getting-started">Getting started</a>. The file format is still a draft, so it may change
               before version 1. Your files stay readable with the <code>age</code> CLI either way.

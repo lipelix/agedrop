@@ -18,7 +18,7 @@ export const request: Command = {
                        [--generate <cmd>] [--repo <dir>]
 
 Writes requests/<id>.toml and prints <id>. The request holds no value, so
-an agent can run this. A human runs agedrop fulfil <id>; the requester never
+an agent can run this. A human runs agedrop fulfill <id>; the requester never
 sees the value. Commit and push the request file yourself.
   --by <who>        requested_by (default: $AGEDROP_REQUESTED_BY, else user@host)
   --generate <cmd>  a hint: a shell command that makes a suitable value
@@ -72,7 +72,7 @@ When a request for the same secret is open already, prints its id instead.`,
     const path = join(repo.root, requestPath(id));
     await mkdir(dirname(path), { recursive: true });
     await writeFileAtomic(path, text, { mode: 0o644, exclusive: true });
-    note(ctx, `wrote ${requestPath(id)}: commit and push it, then wait for agedrop fulfil ${id}`);
+    note(ctx, `wrote ${requestPath(id)}: commit and push it, then wait for agedrop fulfill ${id}`);
     ctx.stdout.write(`${id}\n`);
     return 0;
   },

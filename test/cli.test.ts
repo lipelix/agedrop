@@ -25,7 +25,7 @@ describe("agedrop (no command)", () => {
       result = await runCli(["--help"], { cwd: dir, home: dir });
       expect(result.code).toBe(0);
       expect(result.stdout).toMatch(/^ {2}pull +decrypt a scope/m);
-      for (const name of ["request", "requests", "fulfil", "rekey"]) {
+      for (const name of ["request", "requests", "fulfill", "rekey"]) {
         expect(result.stdout).toMatch(new RegExp(`^ {2}${name} +\\S`, "m"));
       }
       result = await runCli(["frobnicate"], { cwd: dir, home: dir });

@@ -22,7 +22,7 @@ export interface WriteRequest {
   readonly scope: string;
   readonly name: string;
   readonly value: Uint8Array;
-  /** The request this write fulfils. */
+  /** The request this write fulfills. */
   readonly requestId?: string;
 }
 
@@ -82,7 +82,7 @@ export async function prepareWrite(snapshot: Snapshot, write: WriteRequest): Pro
       throw new WriteError(`request ${write.requestId} asks for ${request.scope}/${request.name}`);
     }
     deletions.push(requestPath(request.id));
-    message = `chore(secrets): fulfil ${id} (request ${request.id})`;
+    message = `chore(secrets): fulfill ${id} (request ${request.id})`;
   } else {
     const replaced = snapshot.secrets.some((secret) => secret.path === path);
     message = `chore(secrets): ${replaced ? "replace" : "add"} ${id}`;
