@@ -1,0 +1,703 @@
+/* doc.agedrop.dev · the letter beside its envelope
+ * Same world as the landing page (site/styles.css): the sidebar is the envelope with its security tint, the page is
+ * the sheet of paper, code is dark carbon paper. Tokens are the landing page's; keep the two in step.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* paper, desk, ink: values from site/styles.css */
+  --color-paper: light-dark(oklch(98.6% 0.005 240), oklch(26% 0.028 255));
+  --color-paper-shade: light-dark(oklch(94.5% 0.012 242), oklch(30% 0.03 255));
+  --color-carbon: light-dark(oklch(95.2% 0.018 246), oklch(33% 0.03 250));
+  --color-window: light-dark(oklch(96.4% 0.014 236), oklch(30% 0.032 248));
+  --color-ground: light-dark(oklch(80.5% 0.045 248), oklch(13% 0.03 258));
+  --color-tint-ink: light-dark(oklch(55% 0.075 254), oklch(26% 0.05 256));
+  --color-ink: light-dark(oklch(22% 0.035 258), oklch(95% 0.008 250));
+  --color-ink-2: light-dark(oklch(33% 0.035 258), oklch(87% 0.014 250));
+  --color-muted: light-dark(oklch(45% 0.035 256), oklch(74% 0.02 250));
+  --color-rule: light-dark(oklch(84% 0.02 248), oklch(39% 0.03 252));
+  --color-rule-strong: light-dark(oklch(62% 0.04 252), oklch(54% 0.04 252));
+  --color-stamp: light-dark(oklch(41% 0.17 263), oklch(47% 0.17 263));
+  --color-stamp-hover: light-dark(oklch(35% 0.16 263), oklch(53% 0.17 263));
+  --color-stamp-ink: oklch(98.6% 0.005 240);
+  --color-label: light-dark(oklch(55% 0.19 32), oklch(66% 0.17 36));
+  --color-focus: light-dark(oklch(41% 0.17 263), oklch(78% 0.12 255));
+  --color-accent-text: light-dark(oklch(41% 0.17 263), oklch(80% 0.1 255));
+  --color-accent-text-hover: light-dark(oklch(30% 0.15 263), oklch(90% 0.06 255));
+  --color-carbon-dark: light-dark(oklch(27% 0.065 258), oklch(16% 0.035 258));
+  --color-carbon-dark-rule: light-dark(oklch(42% 0.07 258), oklch(34% 0.05 258));
+  --color-on-carbon: oklch(95% 0.012 245);
+  --color-on-carbon-muted: oklch(76% 0.03 250);
+
+  /* code roles, see highlight.ts */
+  --hl-text: var(--color-on-carbon);
+  --hl-ground: var(--color-carbon-dark);
+  --hl-comment: oklch(73% 0.03 250);
+  --hl-prompt: oklch(73% 0.03 250);
+  --hl-output: oklch(80% 0.02 250);
+  --hl-cmd: oklch(80% 0.12 252);
+  --hl-flag: oklch(82% 0.09 305);
+  --hl-str: oklch(86% 0.11 78);
+  --hl-arg: oklch(86% 0.08 195);
+
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-type: "Courier Prime", "Courier New", monospace;
+  --measure: 36rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* VitePress, on those tokens */
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-type);
+
+  --vp-c-bg: var(--color-paper);
+  --vp-c-bg-alt: var(--color-paper-shade);
+  --vp-c-bg-elv: var(--color-paper);
+  --vp-c-bg-soft: var(--color-paper-shade);
+  --vp-c-border: var(--color-rule-strong);
+  --vp-c-divider: var(--color-rule);
+  --vp-c-gutter: var(--color-rule);
+  --vp-c-text-1: var(--color-ink);
+  --vp-c-text-2: var(--color-muted);
+  --vp-c-text-3: var(--color-muted);
+  --vp-c-brand-1: var(--color-accent-text);
+  --vp-c-brand-2: var(--color-accent-text-hover);
+  --vp-c-brand-3: var(--color-stamp);
+  --vp-c-brand-soft: color-mix(in oklab, var(--color-accent-text) 14%, transparent);
+  --vp-c-default-soft: var(--color-carbon);
+
+  --vp-nav-bg-color: var(--color-paper);
+  --vp-local-nav-bg-color: var(--color-paper);
+  --vp-sidebar-bg-color: var(--color-ground);
+  --vp-sidebar-width: 280px;
+  --vp-layout-top-height: 13px; /* one line of the tint */
+
+  --vp-code-font-size: 0.9375em;
+  --vp-code-line-height: 1.6;
+  --vp-code-color: var(--color-ink);
+  --vp-code-bg: var(--color-carbon);
+  --vp-code-block-bg: var(--color-carbon-dark);
+  --vp-code-block-color: var(--color-on-carbon);
+  --vp-code-lang-color: var(--color-on-carbon-muted);
+  --vp-code-copy-code-bg: var(--color-carbon-dark);
+  --vp-code-copy-code-hover-bg: var(--color-carbon-dark);
+  --vp-code-copy-code-border-color: var(--color-carbon-dark-rule);
+  --vp-code-copy-code-hover-border-color: var(--color-on-carbon-muted);
+  --vp-code-copy-code-active-text: var(--color-on-carbon);
+
+  --vp-local-search-bg: var(--color-paper);
+  --vp-local-search-result-bg: var(--color-paper);
+  --vp-local-search-result-border: var(--color-rule);
+  --vp-local-search-result-selected-bg: var(--color-paper-shade);
+  --vp-local-search-result-selected-border: var(--color-accent-text);
+  --vp-local-search-highlight-bg: var(--color-stamp);
+  --vp-local-search-highlight-text: var(--color-stamp-ink);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--color-stamp);
+  color: var(--color-stamp-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- the envelope: one line of tint on top, and the sidebar ---------- */
+html::before,
+html::after,
+.VPSidebar::before,
+.VPSidebar::after {
+  content: "";
+  position: fixed;
+  background: var(--color-ground);
+  pointer-events: none;
+}
+
+html::before,
+html::after {
+  z-index: var(--vp-z-index-layout-top);
+  inset: 0 0 auto;
+  height: var(--vp-layout-top-height);
+}
+
+html::after,
+.VPSidebar::after {
+  background: var(--color-tint-ink);
+  mask: url("../../../site/assets/tint.svg") 0 0 / 768px auto repeat;
+  opacity: 0.6;
+}
+
+.VPSidebar::before,
+.VPSidebar::after {
+  z-index: -1;
+  inset: 0;
+}
+
+@media (min-width: 960px) {
+  .VPSidebar.VPSidebar {
+    --edge: 20px;
+    padding-right: 20px;
+    padding-left: var(--edge);
+    background: transparent;
+    box-shadow: inset -14px 0 14px -14px oklch(22% 0.035 258 / 0.35);
+  }
+
+  .VPSidebar .curtain {
+    margin-right: -20px;
+    margin-left: calc(-1 * var(--edge));
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPSidebar.VPSidebar {
+    --edge: max(20px, calc((100vw - var(--vp-layout-max-width)) / 2 + 20px));
+  }
+}
+
+/* ---------- nav ---------- */
+.VPNavBarTitle .title {
+  border: 0;
+  font-size: 1.25rem;
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  display: inline-block;
+  margin-right: 0.5rem;
+  width: 1.6rem;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: var(--color-accent-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.mark circle {
+  fill: var(--color-label);
+  stroke: none;
+}
+
+.mark__docs {
+  font-family: var(--font-type);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+/* ---------- sidebar: the page list in the envelope's window ---------- */
+.VPSidebar .nav {
+  border: 1.5px solid var(--color-rule-strong);
+  border-radius: 10px;
+  margin-top: 4px;
+  padding: 10px 20px 4px;
+  background: var(--color-window);
+  box-shadow:
+    inset 0 2px 6px oklch(22% 0.035 258 / 0.08),
+    inset 0 0 0 4px oklch(from var(--color-paper) l c h / 0.7);
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 14px;
+}
+
+.VPSidebar .nav .group {
+  width: auto;
+}
+
+.VPSidebar .group + .group {
+  border-top: 1px solid var(--color-rule);
+  padding-top: 10px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+  padding-bottom: 6px;
+  font-family: var(--font-type);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.VPSidebar .VPSidebarItem.level-1 .link {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  border-radius: 4px;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.VPSidebar .VPSidebarItem.level-1 .link > .text {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+}
+
+.VPSidebar .VPSidebarItem.level-1 .link:hover {
+  background: color-mix(in oklab, var(--color-accent-text) 8%, transparent);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active .link {
+  background: color-mix(in oklab, var(--color-accent-text) 12%, transparent);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active .link > .text {
+  color: var(--color-accent-text);
+  font-weight: 650;
+}
+
+/* ---------- the letter ---------- */
+.vp-doc {
+  position: relative; /* VitePress sets it in a style attribute, which the CSP leaves out */
+  color: var(--color-ink-2);
+}
+
+.vp-doc :is(h1, h2, h3, h4, strong, th) {
+  color: var(--color-ink);
+}
+
+.vp-doc :is(h1, h2, h3) {
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.vp-doc h2 {
+  margin: 3.25rem 0 1rem;
+  border: 0;
+  padding: 0;
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+.vp-doc h3 {
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc p {
+  line-height: 1.7;
+}
+
+.vp-doc :is(p, li) {
+  text-wrap: pretty;
+}
+
+.vp-doc :is(p, ul, ol, blockquote) {
+  max-width: var(--measure);
+}
+
+.vp-doc a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.vp-doc a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.vp-doc :is(h1, h2, h3) a:not(.header-anchor) {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc :is(h1, h2, h3, h4) > code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+  letter-spacing: -0.03em;
+}
+
+.vp-doc blockquote {
+  border: 1px dashed var(--color-rule-strong);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+/* tables: rules between rows only, scrolled inside .table when wider than the page */
+.vp-doc .table {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.vp-doc .table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.vp-doc .table tr,
+.vp-doc .table tr:nth-child(2n) {
+  border: 0;
+  background: none;
+}
+
+.vp-doc .table :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  background: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vp-doc .table th {
+  border-bottom-color: var(--color-rule-strong);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.vp-doc .table td:first-child :is(a, code) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* carbon paper; .vp-code in the selectors outranks VitePress's own token colours */
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--color-carbon-dark-rule);
+  scrollbar-color: var(--color-carbon-dark-rule) var(--color-carbon-dark);
+}
+
+.vp-doc [class*="language-"] pre {
+  padding: 1rem 0;
+}
+
+.vp-doc [class*="language-"] code {
+  font-size: 0.875rem;
+}
+
+.vp-doc [class*="language-"] ::selection {
+  background: oklch(82% 0.09 245);
+  color: oklch(27% 0.065 258);
+}
+
+.vp-doc [class*="language-"] > button.copy {
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  color-scheme: dark;
+  filter: none;
+}
+
+@media (min-width: 640px) {
+  .vp-doc div[class*="language-"] {
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 639px) {
+  .vp-doc [class*="language-"] > .lang {
+    display: none; /* the code scrolls under it */
+  }
+}
+
+.vp-doc .vp-code .hl-comment {
+  color: var(--hl-comment);
+}
+
+.vp-doc .vp-code .hl-prompt {
+  color: var(--hl-prompt);
+  user-select: none;
+}
+
+.vp-doc .vp-code .hl-output {
+  color: var(--hl-output);
+}
+
+.vp-doc .vp-code .hl-cmd {
+  color: var(--hl-cmd);
+  font-weight: 700;
+}
+
+.vp-doc .vp-code .hl-flag {
+  color: var(--hl-flag);
+}
+
+.vp-doc .vp-code .hl-str {
+  color: var(--hl-str);
+}
+
+.vp-doc .vp-code .hl-arg {
+  color: var(--hl-arg);
+}
+
+/* ---------- a sequence of steps, see sequence.ts ---------- */
+.vp-doc .seq {
+  margin: 1.5rem 0;
+}
+
+.vp-doc .seq__steps {
+  max-width: none;
+  margin: 0;
+}
+
+.seq__lanes {
+  display: none;
+}
+
+.seq__who {
+  display: block;
+  color: var(--color-muted);
+  font-family: var(--font-type);
+}
+
+@media (min-width: 768px) {
+  .vp-doc .seq {
+    --head: 2.75rem;
+    position: relative;
+    padding-bottom: 1rem;
+  }
+
+  .seq__lanes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+
+  .seq__lane {
+    display: grid;
+    grid-template-rows: var(--head) 1fr;
+    justify-items: center;
+  }
+
+  .seq__lane > span {
+    align-self: start;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 3px;
+    padding: 0.35rem 0.8rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-type);
+    line-height: 1.4;
+  }
+
+  .seq__lane::after {
+    content: "";
+    margin-top: -0.45rem;
+    border-left: 1px dashed var(--color-rule-strong);
+  }
+
+  .vp-doc .seq__steps {
+    position: relative;
+    display: grid;
+    row-gap: 1rem;
+    padding: calc(var(--head) + 0.75rem) 0 0;
+    list-style: none;
+  }
+
+  .vp-doc .seq__step {
+    display: grid;
+    justify-items: center;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .seq__who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* a message: the text above an arrow from one lane to the other */
+  .vp-doc .seq__step--message {
+    position: relative;
+    margin: 0 0 0 calc((var(--from) - 0.5) / var(--lanes) * 100%);
+    width: calc((var(--to) - var(--from)) / var(--lanes) * 100%);
+    padding: 0 0.6rem 0.4rem;
+    border-bottom: 1.5px solid var(--color-accent-text);
+  }
+
+  .seq__step--message .seq__text {
+    padding-inline: 0.3rem;
+    background: var(--color-paper);
+  }
+
+  .vp-doc .seq__step--dashed {
+    border-bottom-style: dashed;
+  }
+
+  .seq__step--message::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -5.75px;
+    width: 9px;
+    height: 10px;
+    background: var(--color-accent-text);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .seq__step--back::after {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+  }
+
+  /* a note or a step one participant does alone: a slip on its lane */
+  .seq__step--note .seq__text,
+  .seq__step--self .seq__text {
+    border-radius: 3px;
+    padding: 0.4rem 0.7rem;
+    background: var(--color-carbon);
+    color: var(--color-ink);
+  }
+
+  .vp-doc .seq__step--note,
+  .vp-doc .seq__step--self {
+    margin: 0 0 0 calc((var(--at) - 1) / var(--lanes) * 100%);
+    width: calc(100% / var(--lanes));
+  }
+}
+
+.seq--2 {
+  --lanes: 2;
+}
+
+.seq--3 {
+  --lanes: 3;
+}
+
+.seq--4 {
+  --lanes: 4;
+}
+
+.seq__from-1 {
+  --from: 1;
+}
+
+.seq__from-2 {
+  --from: 2;
+}
+
+.seq__from-3 {
+  --from: 3;
+}
+
+.seq__to-2 {
+  --to: 2;
+}
+
+.seq__to-3 {
+  --to: 3;
+}
+
+.seq__to-4 {
+  --to: 4;
+}
+
+.seq__at-1 {
+  --at: 1;
+}
+
+.seq__at-2 {
+  --at: 2;
+}
+
+.seq__at-3 {
+  --at: 3;
+}
+
+.seq__at-4 {
+  --at: 4;
+}
+
+/* ---------- beside and below the letter ---------- */
+.VPDocAsideOutline .content {
+  font-size: 0.875rem;
+}
+
+.VPDocAsideOutline .outline-title {
+  font-weight: 700;
+}
+
+.VPDocFooter .prev-next {
+  padding-top: 1rem;
+}
+
+.VPDocFooter .pager-link {
+  border: 0;
+  border-radius: 2px;
+  padding: 0.5rem 0;
+}
+
+.VPDocFooter .pager-link .desc {
+  font-size: 0.875rem;
+}
+
+.VPDocFooter .pager-link .title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.VPDocFooter .pager-link:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.NotFound .code {
+  font-family: var(--font-type);
+}
+
+.NotFound .title {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-size: 1.75rem;
+  font-weight: 760;
+  font-stretch: 112%;
+}
+
+.NotFound .quote {
+  max-width: 22rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.NotFound .link {
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

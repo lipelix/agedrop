@@ -53,7 +53,7 @@ the identity file cannot be unwrapped. The backup brings everything back.
   or with agedrop: `agedrop pull myapp/prod DATABASE_URL --identity backup.txt --to -`.
 
 - **Unlock the web UI**: **Owner** → *Lost the passkey? Unlock with the backup*, then paste it.
-- **Set up a new passkey**: unlock with the backup, then **Set up a new passkey for <name>**. It reuses the
+- **Set up a new passkey**: unlock with the backup, then **Set up a new passkey for** and your name. It reuses the
   unlocked key, so no paste is needed, and replaces `recipients/<name>.identity.age`. The old passkey stops
   working. Delete it from the keychain.
 

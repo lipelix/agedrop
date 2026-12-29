@@ -28,6 +28,7 @@ npm test            # vitest: format library, CLI and age CLI compatibility
 npm run build       # dist/, the npm package
 npm run dev:web     # the web UI on a local Vite server
 npm run test:web    # Playwright in WebKit and Chromium (npx playwright install webkit chromium first)
+npm run dev:docs    # the documentation site on a local server
 ```
 
 Run the CLI from a checkout with `npm run build && node dist/cli/main.js <command>`.
@@ -42,12 +43,17 @@ Run the CLI from a checkout with `npm run build && node dist/cli/main.js <comman
 | `site/`     | the landing page (agedrop.dev)                              |
 | `test/`     | unit, CLI and age compatibility tests                       |
 | `e2e/`      | Playwright tests for the web UI                             |
-| `docs/`     | user documentation, and the decision log                    |
+| `docs/`     | user documentation (doc.agedrop.dev), and the decision log  |
 | `infra/`    | OpenTofu for Cloudflare Pages, DNS and the GitHub settings  |
+
+The documentation is plain Markdown that has to read well in two places: on GitHub and on doc.agedrop.dev, which
+VitePress builds from `docs/`, `SPEC.md` and `CHANGELOG.md`. Link between files with relative paths, as on GitHub;
+the build turns them into the site's addresses. A new page also goes into `docs/.vitepress/pages.ts`, which holds the
+sidebar's order and the descriptions for search results.
 
 ## Pull requests
 
-CI runs lint, typecheck, the tests, both builds and the web UI tests on every pull request. Keep a pull request to
+CI runs lint, typecheck, the tests, the builds and the web UI tests on every pull request. Keep a pull request to
 one change, and add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) when users would notice it.
 
 ## Releases

@@ -1,4 +1,4 @@
-# What .github/workflows/deploy-web.yml and deploy-site.yml read, derived from this stack.
+# What .github/workflows/deploy-web.yml, deploy-site.yml and deploy-docs.yml read, derived from this stack.
 
 resource "github_actions_secret" "cloudflare_api_token" {
   repository      = var.github_repo

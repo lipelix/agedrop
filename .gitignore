@@ -5,6 +5,8 @@ dist/
 !recipients/*.identity.age
 dist-web/
 dist-site/
+dist-docs/
+docs/.vitepress/.temp/
 test-results/
 playwright-report/
 
