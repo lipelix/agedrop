@@ -7,7 +7,7 @@ There is no agedrop server: the job runs `agedrop notify` in your repository's C
 ## Set up
 
 ```sh
-agedrop init --ci github      # in an existing repository: writes only the workflows
+agedrop init --ci github      # in a set-up repository: only the workflows
 git add .github/workflows
 git commit -m "ci: notify about new requests for secrets"
 git push
@@ -49,7 +49,8 @@ Anything that takes a JSON `POST`: a Slack or Discord relay, Home Assistant, n8n
 
 ```sh
 gh secret set AGEDROP_WEBHOOK_URL --body "https://example.com/hooks/agedrop"
-gh secret set AGEDROP_WEBHOOK_SECRET --body "$(openssl rand -hex 32)"   # optional
+# optional, signs the body
+gh secret set AGEDROP_WEBHOOK_SECRET --body "$(openssl rand -hex 32)"
 ```
 
 The body:

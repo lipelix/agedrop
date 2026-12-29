@@ -30,7 +30,8 @@ The server needs only read access to the repository. On GitHub, a read-only depl
 Make a key for CI and store it as a repository secret. Piped like this, the key is never shown or written to disk:
 
 ```sh
-agedrop keygen github-actions --kind ci --out - | gh secret set AGEDROP_IDENTITY
+agedrop keygen github-actions --kind ci --out - |
+  gh secret set AGEDROP_IDENTITY
 ```
 
 Give CI a scope of its own in `agedrop.toml`, holding only what it needs:
@@ -70,8 +71,10 @@ services:
   web:
     image: myapp
     environment:
-      - DATABASE_URL                         # passed on from agedrop exec
-      - SESSION_SECRET=${SESSION_SECRET:?}   # the same, but compose stops when it is missing
+      # passed on from agedrop exec
+      - DATABASE_URL
+      # the same, but compose stops when it is missing
+      - SESSION_SECRET=${SESSION_SECRET:?}
 ```
 
 ```sh

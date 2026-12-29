@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vitepress";
 import { headersFile } from "./headers.js";
-import { carbon, classesNotStyles } from "./highlight.js";
+import { carbon, classesNotStyles, commands } from "./highlight.js";
 import { githubSlug, REPOSITORY, ROOT, siteHref } from "./links.js";
 import { groups, notOnTheSite, pages } from "./pages.js";
 import { renderSequence } from "./sequence.js";
@@ -56,7 +56,7 @@ export default defineConfig({
 
   markdown: {
     theme: carbon,
-    codeTransformers: [classesNotStyles],
+    codeTransformers: [commands, classesNotStyles],
     anchor: { slugify: githubSlug },
     config(md) {
       md.core.ruler.push("agedrop-links", (state) => {
@@ -76,7 +76,8 @@ export default defineConfig({
           ? renderSequence(token.content)
           : fence(tokens, index, ...rest);
       };
-      md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table>\n';
+      md.renderer.rules.table_open = () =>
+        '<div class="table" role="region" aria-label="Table" tabindex="0"><table>\n';
       md.renderer.rules.table_close = () => "</table></div>\n";
     },
   },
@@ -140,6 +141,7 @@ export default defineConfig({
     editLink: { pattern: `${REPOSITORY}/edit/main/:path`, text: "Edit this page on GitHub" },
     externalLinkIcon: false,
     notFound: {
+      code: "404 · return to sender",
       title: "No page at this address",
       quote: "It may have moved. Search the docs, or start from the overview.",
       linkText: "Go to the overview",

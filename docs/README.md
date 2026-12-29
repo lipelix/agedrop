@@ -1,5 +1,9 @@
 # agedrop documentation
 
+agedrop keeps each secret as an [age](https://age-encryption.org)-encrypted file in your git repository. Anyone with the
+public keys can add one. AI agents can ask for a secret and never see its value. Version 0.1 is on npm and usable; the
+format is draft v0 and may change before v1.
+
 New here? Read [Getting started](getting-started.md), then [Concepts](concepts.md).
 
 | Page | Read it when you want to |
@@ -14,9 +18,9 @@ New here? Read [Getting started](getting-started.md), then [Concepts](concepts.m
 
 For one part of the tool:
 
-- [Requesting secrets from an agent](agents.md): rules for an AI agent, and text to paste into its instructions.
+- [For AI agents](agents.md): rules for requesting secrets, and text to paste into its instructions.
 - [Notifications](notifications.md): hear about new requests through ntfy, a webhook or Web Push.
 - [Owner passkey](owner-passkey.md): read values in the browser with Face ID or Touch ID, and recover a lost key.
 
-For the curious: [SPEC.md](../SPEC.md) is the exact format, and [decisions.md](decisions.md) says why things are
-the way they are.
+For the curious: the [format spec](../SPEC.md) has the exact rules, and the [decision log](decisions.md) says why things
+are the way they are.

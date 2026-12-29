@@ -86,7 +86,7 @@ and asks; if you say yes, it runs on your machine and the output is encrypted wi
 when the value comes from somebody else.
 
 - [Requests](docs/requests.md) has every field, and which commands are safe to accept.
-- [Requesting secrets from an agent](docs/agents.md) has a text to paste into your agent's instructions.
+- [For AI agents](docs/agents.md) has a text to paste into your agent's instructions.
 - [Notifications](docs/notifications.md) tell you about new requests through ntfy, a webhook or Web Push. Set them up
   with `agedrop init --ci github`.
 

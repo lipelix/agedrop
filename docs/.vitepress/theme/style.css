@@ -9,7 +9,7 @@
   /* paper, desk, ink: values from site/styles.css */
   --color-paper: light-dark(oklch(98.6% 0.005 240), oklch(26% 0.028 255));
   --color-paper-shade: light-dark(oklch(94.5% 0.012 242), oklch(30% 0.03 255));
-  --color-carbon: light-dark(oklch(95.2% 0.018 246), oklch(33% 0.03 250));
+  --color-carbon: light-dark(oklch(95.2% 0.018 246), oklch(30% 0.03 250));
   --color-window: light-dark(oklch(96.4% 0.014 236), oklch(30% 0.032 248));
   --color-ground: light-dark(oklch(80.5% 0.045 248), oklch(13% 0.03 258));
   --color-tint-ink: light-dark(oklch(55% 0.075 254), oklch(26% 0.05 256));
@@ -37,9 +37,12 @@
   --hl-prompt: oklch(73% 0.03 250);
   --hl-output: oklch(80% 0.02 250);
   --hl-cmd: oklch(80% 0.12 252);
+  --hl-sub: oklch(97% 0.008 250);
   --hl-flag: oklch(82% 0.09 305);
   --hl-str: oklch(86% 0.11 78);
   --hl-arg: oklch(86% 0.08 195);
+  --hl-head: oklch(82% 0.11 35);
+  --hl-key: oklch(80% 0.12 252);
 
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-type: "Courier Prime", "Courier New", monospace;
@@ -94,6 +97,11 @@
   --vp-local-search-highlight-text: var(--color-stamp-ink);
 }
 
+html {
+  scrollbar-color: var(--color-rule-strong) transparent;
+  scroll-padding-top: 134px; /* where VitePress scrolls a linked heading to; Safari may do it itself, under the bar */
+}
+
 html.dark {
   color-scheme: dark;
 }
@@ -138,6 +146,10 @@ html::after,
 .VPSidebar::after {
   z-index: -1;
   inset: 0;
+}
+
+.VPSidebar::after {
+  mask-position: 0 -1px; /* so that the logo's bar ends between two rows */
 }
 
 @media (min-width: 960px) {
@@ -324,6 +336,8 @@ html::after,
   border-radius: 3px;
   padding: 0.1em 0.3em;
   overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .vp-doc :is(h1, h2, h3, h4) > code {
@@ -374,9 +388,16 @@ html::after,
   font-weight: 700;
 }
 
-.vp-doc .table td:first-child :is(a, code) {
+.vp-doc .table code,
+.vp-doc .table td:first-child a {
   overflow-wrap: normal;
   white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .table :is(th, td):nth-child(n + 3) {
+    min-width: 14rem;
+  }
 }
 
 /* carbon paper; .vp-code in the selectors outranks VitePress's own token colours */
@@ -387,6 +408,17 @@ html::after,
 
 .vp-doc [class*="language-"] pre {
   padding: 1rem 0;
+  /* a darker right edge while there is more to scroll to; the first layer moves with the text and covers it at the end */
+  background:
+    linear-gradient(to left, var(--color-carbon-dark) 40%, transparent) right / 3rem 100% no-repeat
+      local,
+    linear-gradient(to left, oklch(10% 0.03 258 / 0.75), transparent) right / 2rem 100% no-repeat
+      scroll;
+}
+
+.vp-doc .language-md code {
+  width: auto;
+  white-space: pre-wrap; /* prose to paste */
 }
 
 .vp-doc [class*="language-"] code {
@@ -403,8 +435,18 @@ html::after,
   right: 8px;
   width: 36px;
   height: 36px;
-  color-scheme: dark;
-  filter: none;
+}
+
+.vp-doc [class*="language-"] > button.copy.copied::before {
+  height: 36px;
+}
+
+@media (hover: none) {
+  .vp-doc [class*="language-"] > button.copy {
+    top: auto;
+    bottom: 8px; /* the last line is usually the short one */
+    opacity: 1;
+  }
 }
 
 @media (min-width: 640px) {
@@ -435,6 +477,20 @@ html::after,
 .vp-doc .vp-code .hl-cmd {
   color: var(--hl-cmd);
   font-weight: 700;
+}
+
+.vp-doc .vp-code .hl-sub {
+  color: var(--hl-sub);
+  font-weight: 700;
+}
+
+.vp-doc .vp-code .hl-head {
+  color: var(--hl-head);
+  font-weight: 700;
+}
+
+.vp-doc .vp-code .hl-key {
+  color: var(--hl-key);
 }
 
 .vp-doc .vp-code .hl-flag {
@@ -669,8 +725,35 @@ html::after,
   text-underline-offset: 0.2em;
 }
 
+.VPLocalNav .VPLocalNavOutlineDropdown .items {
+  top: calc(40px + var(--vp-layout-top-height));
+  max-height: calc(var(--vp-vh, 100vh) - 86px - var(--vp-layout-top-height));
+}
+
+/* 404: a letter that came back, in the envelope's window */
+.VPContent .NotFound {
+  margin: clamp(2rem, 12vh, 8rem) auto;
+  border: 1.5px solid var(--color-rule-strong);
+  border-radius: 10px;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  width: min(100% - 3rem, 34rem);
+  background: var(--color-window);
+  box-shadow:
+    inset 0 2px 6px oklch(22% 0.035 258 / 0.08),
+    inset 0 0 0 4px oklch(from var(--color-paper) l c h / 0.7);
+  text-align: left;
+}
+
 .NotFound .code {
+  color: var(--color-muted);
   font-family: var(--font-type);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.NotFound .divider {
+  display: none;
 }
 
 .NotFound .title {
@@ -682,7 +765,8 @@ html::after,
 }
 
 .NotFound .quote {
-  max-width: 22rem;
+  margin: 0.75rem 0 0;
+  max-width: none;
   font-size: 1rem;
   font-weight: 400;
 }

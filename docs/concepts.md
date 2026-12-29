@@ -37,7 +37,7 @@ recipients = ["owners", "servers"]
 
 [scopes."myapp/ci"]
 recipients = ["owners", "ci"]
-redact = true                   # optional: exec always hides values in output
+redact = true                   # optional: exec hides values in output
 ```
 
 - A **group** is a list of recipients. `owners` must exist and must be in every scope, so that a person can always
