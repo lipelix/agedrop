@@ -9,8 +9,8 @@ holders of a private key can read one, and an AI agent can ask for a secret with
   the machines that use it. The agent never receives it.
 - **No lock-in.** Each secret is its own armored age file, and every file decrypts with the stock `age` CLI.
 
-**[Documentation](docs/README.md)** · [Getting started](docs/getting-started.md) ·
-[Commands](docs/cli.md) · [Web UI](https://app.agedrop.dev)
+**[Documentation](https://doc.agedrop.dev)** · [Getting started](https://doc.agedrop.dev/getting-started) ·
+[Commands](https://doc.agedrop.dev/cli) · [Web UI](https://app.agedrop.dev)
 
 Status: **v0.1, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
 
@@ -25,7 +25,7 @@ Status: **v0.1, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking
 4. The server pulls the repository and starts the app with `agedrop exec`. That decrypts the scope with the server's
    own key and passes the values to the app as environment variables.
 
-[Concepts](docs/concepts.md) explains each part.
+[Concepts](https://doc.agedrop.dev/concepts) explains each part.
 
 ## Quickstart
 
@@ -56,8 +56,9 @@ agedrop ls                             # lists secrets, who changed them last, a
 git add . && git commit -m "chore(secrets): add STRIPE_KEY" && git push
 ```
 
-[Getting started](docs/getting-started.md) goes on to a server that reads its own secrets. [Guides](docs/guides.md)
-cover GitHub Actions, Docker Compose, systemd, rotation, and importing a `.env` file.
+[Getting started](https://doc.agedrop.dev/getting-started) goes on to a server that reads its own secrets.
+[Guides](https://doc.agedrop.dev/guides) cover GitHub Actions, Docker Compose, systemd, rotation, and importing a
+`.env` file.
 
 Without agedrop, the stock `age` CLI reads the same file:
 
@@ -85,10 +86,10 @@ command that makes one. It does not run it, because it would then know the value
 and asks; if you say yes, it runs on your machine and the output is encrypted without being shown. Leave `--generate` out
 when the value comes from somebody else.
 
-- [Requests](docs/requests.md) has every field, and which commands are safe to accept.
-- [For AI agents](docs/agents.md) has a text to paste into your agent's instructions.
-- [Notifications](docs/notifications.md) tell you about new requests through ntfy, a webhook or Web Push. Set them up
-  with `agedrop init --ci github`.
+- [Requests](https://doc.agedrop.dev/requests) has every field, and which commands are safe to accept.
+- [For AI agents](https://doc.agedrop.dev/agents) has a text to paste into your agent's instructions.
+- [Notifications](https://doc.agedrop.dev/notifications) tell you about new requests through ntfy, a webhook or Web
+  Push. Set them up with `agedrop init --ci github`.
 
 When an agent runs commands that have the values, keep them out of what it reads back:
 
@@ -102,8 +103,8 @@ agedrop exec myapp/dev --redact -- npm test   # prints [REDACTED:SESSION_SECRET]
 
 [app.agedrop.dev](https://app.agedrop.dev) is a static page: no agedrop server, and no third-party code. Paste a
 fine-grained GitHub token limited to your secrets repository, then list secrets, add them and answer requests from a
-phone. See [Web UI](docs/web-ui.md). Reading a value there needs an owner's key, unlocked with a passkey
-([Owner passkey](docs/owner-passkey.md)).
+phone. See [Web UI](https://doc.agedrop.dev/web-ui). Reading a value there needs an owner's key, unlocked with a
+passkey ([Owner passkey](https://doc.agedrop.dev/owner-passkey)).
 
 ## Commands
 
@@ -124,7 +125,7 @@ phone. See [Web UI](docs/web-ui.md). Reading a value there needs an owner's key,
 | `exec <scope> [--redact] -- <cmd>`         | yes (host)          | runs a command with the scope's values in its environment, optionally masked in its output |
 | `rekey [scope]`                            | yes (owner)         | re-encrypts stale secrets to the current recipients         |
 
-Every option is in the [command reference](docs/cli.md) and in `agedrop <command> --help`.
+Every option is in the [command reference](https://doc.agedrop.dev/cli) and in `agedrop <command> --help`.
 
 ## Threat model in brief
 
@@ -138,7 +139,8 @@ Every option is in the [command reference](docs/cli.md) and in `agedrop <command
 - **Removing a recipient does not revoke history.** Old commits stay readable with the removed key. Rotate the
   values that key could read; `rekey` lists them.
 - **Requests are untrusted input.** A request's reason is a claim, and its `generate` command was written by the
-  requester. `fulfil` runs it only after you confirm, so [read it first](docs/requests.md#read-the-command-first).
+  requester. `fulfil` runs it only after you confirm, so
+  [read it first](https://doc.agedrop.dev/requests#read-the-command-first).
 - **Redaction is hygiene, not isolation.** `exec --redact` keeps values out of a command's output; the command still
   has them and can send them elsewhere.
 - **Not in scope:** protecting a secret from processes that run as the same OS user on a machine that holds its

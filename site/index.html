@@ -40,7 +40,7 @@
           <li class="top__here"><a href="#how">How it works</a></li>
           <li class="top__here"><a href="#open-source">Open source</a></li>
           <li class="top__here"><a href="#faq">FAQ</a></li>
-          <li><a href="https://github.com/lipelix/agedrop/blob/main/docs/README.md">Docs</a></li>
+          <li><a href="https://doc.agedrop.dev">Docs</a></li>
           <li><a href="https://github.com/lipelix/agedrop">GitHub</a></li>
         </ul>
       </nav>
@@ -79,7 +79,7 @@ SESSION_SECRET
           <div class="intro__side">
             <p>agedrop keeps every secret as an <a href="https://age-encryption.org">age</a>-encrypted file in your git repo. Anyone with the public keys can add one. Only the machines that run it can read it. No server, no database, no lock-in.</p>
             <div class="actions">
-              <a class="btn" href="https://github.com/lipelix/agedrop/blob/main/docs/getting-started.md">Get started</a>
+              <a class="btn" href="https://doc.agedrop.dev/getting-started">Get started</a>
               <a class="btn btn--line" href="https://github.com/lipelix/agedrop">Follow on GitHub</a>
             </div>
             <p class="intro__meta">Version 0.1 on npm, draft spec v0. MIT licensed. Decrypts with the stock <code>age</code> CLI.</p>
@@ -156,7 +156,7 @@ SESSION_SECRET
           <li class="step">
             <div class="step__text">
               <h3>An agent files a request</h3>
-              <p>A script or an AI agent that needs a value writes a small request file: scope, name and reason. The file holds no secret, so an agent can safely commit it.</p><p><code>generate</code> is optional. It is a command that makes the value, for secrets nobody has yet, such as a signing key. The agent only suggests it. It runs on your machine, if you say yes. <a href="https://github.com/lipelix/agedrop/blob/main/docs/requests.md#what-generate-is-for">More about generate</a></p>
+              <p>A script or an AI agent that needs a value writes a small request file: scope, name and reason. The file holds no secret, so an agent can safely commit it.</p><p><code>generate</code> is optional. It is a command that makes the value, for secrets nobody has yet, such as a signing key. The agent only suggests it. It runs on your machine, if you say yes. <a href="https://doc.agedrop.dev/requests#what-generate-is-for">More about generate</a></p>
             </div>
             <pre tabindex="0" aria-label="Example: an agent files a request"><code><span class="cm"># requests/ayvwq2xd.toml</span>
 <span class="ky">scope</span>        = <span class="st">"myapp/prod"</span>
@@ -290,7 +290,7 @@ SESSION_SECRET
             <p>
               Yes. Version 0.1 has the CLI, requests, rekey and the web UI. Install it with
               <code>npm install -g agedrop</code> and follow
-              <a href="https://github.com/lipelix/agedrop/blob/main/docs/getting-started.md">Getting started</a>. The file format is still a draft, so it may change
+              <a href="https://doc.agedrop.dev/getting-started">Getting started</a>. The file format is still a draft, so it may change
               before version 1. Your files stay readable with the <code>age</code> CLI either way.
             </p>
           </details>
@@ -348,8 +348,8 @@ SESSION_SECRET
       </fieldset>
       <ul>
         <li><a href="https://app.agedrop.dev">Web app</a></li>
-        <li><a href="https://github.com/lipelix/agedrop/blob/main/docs/README.md">Docs</a></li>
-        <li><a href="https://github.com/lipelix/agedrop/blob/main/SPEC.md">Spec</a></li>
+        <li><a href="https://doc.agedrop.dev">Docs</a></li>
+        <li><a href="https://doc.agedrop.dev/spec">Spec</a></li>
         <li><a href="https://github.com/lipelix/agedrop">GitHub</a></li>
         <li><a href="https://github.com/lipelix/agedrop/blob/main/LICENSE">MIT</a></li>
       </ul>

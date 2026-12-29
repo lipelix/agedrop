@@ -5,6 +5,7 @@
 data "cloudflare_record" "import" {
   for_each = {
     app  = local.app_host
+    docs = local.docs_host
     site = var.domain
     www  = "www.${var.domain}"
   }
@@ -51,6 +52,21 @@ import {
 import {
   to = cloudflare_pages_domain.site
   id = "${local.account_id}/agedrop-site/${var.domain}"
+}
+
+import {
+  to = cloudflare_pages_project.docs
+  id = "${local.account_id}/agedrop-docs"
+}
+
+import {
+  to = cloudflare_record.docs
+  id = "${data.cloudflare_zone.agedrop.id}/${data.cloudflare_record.import["docs"].id}"
+}
+
+import {
+  to = cloudflare_pages_domain.docs
+  id = "${local.account_id}/agedrop-docs/${local.docs_host}"
 }
 
 import {

@@ -9,11 +9,12 @@ the CLI; such changes are marked **Breaking**.
 ### Added
 
 - Documentation in [docs/](docs/README.md): getting started, concepts, requests (with what `generate` is for), guides,
-  web UI, command reference and troubleshooting. The same pages, with search, are built for doc.agedrop.dev.
+  web UI, command reference and troubleshooting. The same pages, with search, are on [doc.agedrop.dev](https://doc.agedrop.dev).
 
 ### Changed
 
 - New look for agedrop.dev, shared with the documentation site.
+- The landing page, the README, the CLI's help and the files `agedrop init` writes link to doc.agedrop.dev.
 
 ### Fixed
 

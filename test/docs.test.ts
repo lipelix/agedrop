@@ -58,6 +58,38 @@ describe("documentation links", () => {
   });
 });
 
+/** Files that send a reader to the documentation site: the landing page, the Markdown, the CLI and what it writes. */
+const linkingFiles = [
+  "site/index.html",
+  ...files,
+  ...readdirSync(`${ROOT}src`, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".ts"))
+    .map((file) => `src/${file}`),
+];
+
+describe("links to doc.agedrop.dev", () => {
+  const links = linkingFiles.flatMap((file) =>
+    [
+      ...readFileSync(`${ROOT}${file}`, "utf8").matchAll(
+        /https:\/\/doc\.agedrop\.dev(?:\/([\w-]*))?(?:#([\w-]+))?/g,
+      ),
+    ].map(([url, slug = "", fragment]) => ({ file, url, slug: slug || "index", fragment })),
+  );
+
+  it("are on the landing page, in the README and in the CLI", () => {
+    const from = new Set(links.map((link) => link.file));
+    for (const file of ["site/index.html", "README.md", "src/cli/run.ts"])
+      expect(from, file).toContain(file);
+  });
+
+  it.each(links)("$file: $url is a page and heading that exist", ({ slug, fragment, url }) => {
+    const page = pages.find((candidate) => candidate.slug === slug);
+    expect(page, url).toBeDefined();
+    if (fragment !== undefined && page !== undefined)
+      expect([...headings(page.file)], url).toContain(fragment);
+  });
+});
+
 describe("documentation site", () => {
   it("lists every page in docs/ once, or says it is not on the site", () => {
     const listed = [...pages.map((page) => page.file), ...notOnTheSite];

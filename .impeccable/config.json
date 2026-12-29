@@ -39,6 +39,12 @@
         ],
         "createdAt": "2026-12-29T14:31:01.349Z",
         "reason": "assistant triage: VitePress default CSS for the home page hero, a page type this site does not use"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "agedrop dots",
+        "createdAt": "2026-12-29T17:07:30.086Z",
+        "reason": "assistant triage: not a typeface choice; web/dot-font.ts builds this font so that a typed secret shows as dots in the web app"
       }
     ]
   }

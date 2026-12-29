@@ -188,9 +188,20 @@ wait_for() { # $1 = url, $2 = expected status
   done
   die "$1 answered ${code:-nothing}, expected $2"
 }
+# A new project answers some requests with 522 for its first minutes, also after a good answer, and an error page has
+# no CSP. So a header is asked for again too.
+wait_for_header() { # $1 = url, $2 = pattern a header line matches, $3 = what is wrong when none does
+  local headers=""
+  for _ in $(seq 1 60); do
+    headers="$(curl -sSI "$1" || true)"
+    grep -qi "$2" <<<"$headers" && return 0
+    sleep 10
+  done
+  die "$1 $3"
+}
 wait_for "https://app.$DOMAIN/" 200
-curl -sSI "https://app.$DOMAIN/" | grep -qi "content-security-policy:.*connect-src https://api.github.com" ||
-  die "https://app.$DOMAIN/ has no CSP limiting connect-src to api.github.com"
+wait_for_header "https://app.$DOMAIN/" "^content-security-policy:.*connect-src https://api.github.com" \
+  "has no CSP limiting connect-src to api.github.com"
 ok "https://app.$DOMAIN/ is up with its CSP"
 wait_for "https://$DOMAIN/" 200
 ok "https://$DOMAIN/ is up"
@@ -199,8 +210,8 @@ location="$(curl -sSI "https://www.$DOMAIN/spec?x=1" | awk 'tolower($1)=="locati
 [ "$location" = "https://$DOMAIN/spec?x=1" ] || die "www redirects to $location"
 ok "https://www.$DOMAIN/ redirects to the apex, keeping path and query"
 wait_for "https://doc.$DOMAIN/cli" 200
-curl -sSI "https://doc.$DOMAIN/cli" | grep -qi "content-security-policy:.*script-src 'self' 'sha256-" ||
-  die "https://doc.$DOMAIN/cli has no CSP with script hashes"
+wait_for_header "https://doc.$DOMAIN/cli" "^content-security-policy:.*script-src 'self' 'sha256-" \
+  "has no CSP with script hashes"
 ok "https://doc.$DOMAIN/ is up with its CSP"
 
 if tofu plan -input=false -detailed-exitcode -lock=false >/dev/null; then
