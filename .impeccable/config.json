@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-29T12:37:41.853Z",
         "reason": "assistant triage: sizes are clamp() tokens; h1 is up to 4.1rem, h2 up to 2.75rem, body 1rem to 1.125rem, so steps are well over 1.25x"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dist-docs/*.html"
+        ],
+        "createdAt": "2026-12-29T13:22:44.214Z",
+        "reason": "assistant triage: built files are scanned without the linked theme CSS; measured on the running pages, h2 has no border and the .VPLocalNav text sits 12px or more from its rule; the running pages report nothing"
       }
     ]
   }
