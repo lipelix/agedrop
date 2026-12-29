@@ -30,60 +30,60 @@ typography:
     fontFamily: "Martian Mono, ui-monospace, monospace"
     fontWeight: 800
   display:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "clamp(2.5rem, 1.9rem + 2.6vw, 3.5rem)"
     fontWeight: 790
     lineHeight: 1.02
     letterSpacing: "-0.02em"
   display-large:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "clamp(2.6rem, 6.2vw, 5.6rem)"
     fontWeight: 790
     lineHeight: 0.99
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "clamp(2rem, 4.4vw, 3.5rem)"
     fontWeight: 780
     lineHeight: 1.04
     letterSpacing: "-0.018em"
   headline-docs:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 760
     lineHeight: 1.15
     letterSpacing: "-0.016em"
   title:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1.4rem"
     fontWeight: 720
     lineHeight: 1.2
     letterSpacing: "-0.018em"
   title-small:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 720
   lead:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1.175rem"
     fontWeight: 400
     lineHeight: 1.55
   body:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Host Grotesk, Host Grotesk Variable, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 650
   code:
-    fontFamily: "Google Sans Code, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "Google Sans Code, Google Sans Code Variable, ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.7
   code-small:
-    fontFamily: "Google Sans Code, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "Google Sans Code, Google Sans Code Variable, ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.7
@@ -164,6 +164,9 @@ is ink with an underline, not a colour.
 **Display and Body Font:** Host Grotesk
 **Code Font:** Google Sans Code
 **Cipher Font:** Martian Mono, 75 % wide
+
+The landing page loads them from Google Fonts. The docs ship them from npm, where the same families are called
+"Host Grotesk Variable" and "Google Sans Code Variable".
 
 ### Hierarchy
 - **Cipher** (800): the big cipher on the landing page, and nowhere else.

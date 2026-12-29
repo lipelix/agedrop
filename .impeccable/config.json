@@ -20,6 +20,25 @@
         ],
         "createdAt": "2026-12-29T14:25:37.000Z",
         "reason": "assistant triage: the finding is the full-bleed cipher, an aria-hidden picture made of letters that has to run to the edge"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "dist-docs/agents.html",
+          "dist-docs/assets/*.css"
+        ],
+        "createdAt": "2026-12-29T14:31:01.311Z",
+        "reason": "assistant triage: VitePress default CSS in the build; theme/style.css sets blockquote border to 0 (measured 0px on the running page), the other rule is the divider between two key hints in the search button"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "dist-docs/assets/*.css"
+        ],
+        "createdAt": "2026-12-29T14:31:01.349Z",
+        "reason": "assistant triage: VitePress default CSS for the home page hero, a page type this site does not use"
       }
     ]
   }
