@@ -7,16 +7,18 @@ There is no agedrop server: the job runs `agedrop notify` in your repository's C
 ## Set up
 
 ```sh
-agedrop init --ci github      # in an existing repository: writes only the workflow
-git add .github/workflows/agedrop-requests.yml
+agedrop init --ci github      # in an existing repository: writes only the workflows
+git add .github/workflows
 git commit -m "ci: notify about new requests for secrets"
 git push
 ```
 
-`.github/workflows/agedrop-requests.yml` runs on pushes to the default branch that touch `requests/**`. It runs
-`agedrop notify --since <the commit before the push>`, so each new request is announced once. Then add the
-repository secrets for one or more of the targets below (*Settings → Secrets and variables → Actions*, or
-`gh secret set <NAME>`).
+This writes two workflows. `agedrop-check.yml` refuses commits with plaintext secrets and needs no setup.
+`agedrop-requests.yml` is the one for notifications. On every push to the default branch that touches `requests/**`, it
+runs `agedrop notify --since <the commit before the push>`, so each new request is announced once.
+
+Then add the repository secrets for one or more of the targets below (*Settings → Secrets and variables → Actions*,
+or `gh secret set <NAME>`).
 
 The workflow uses `runs-on: ubuntu-latest`. For self-hosted runners, change `runs-on` to their labels. A runner
 needs Node 22 (the workflow installs it with `actions/setup-node`) and network access to npm and the target.
@@ -58,16 +60,16 @@ The body:
   "repository": "owner/secrets",
   "request": {
     "id": "k3x9abcd",
-    "scope": "mini/hq",
-    "name": "VAPID_PRIVATE_KEY",
-    "reason": "Web Push signing key for plan #50",
-    "requested_by": "hq plan session #52",
+    "scope": "myapp/prod",
+    "name": "SESSION_SECRET",
+    "reason": "Signs login cookies; any random value works",
+    "requested_by": "coding agent",
     "created": "2026-11-09T10:00:00Z"
   },
   "rotation": false,
   "url": "https://app.agedrop.dev/#/requests/k3x9abcd?repo=owner%2Fsecrets",
-  "title": "Secret requested: mini/hq/VAPID_PRIVATE_KEY",
-  "message": "Web Push signing key for plan #50\nby hq plan session #52"
+  "title": "Secret requested: myapp/prod/SESSION_SECRET",
+  "message": "Signs login cookies; any random value works\nby coding agent"
 }
 ```
 

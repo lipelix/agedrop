@@ -702,6 +702,10 @@ pre {
   max-width: 34rem;
 }
 
+.step__text p + p {
+  margin-top: var(--space-sm);
+}
+
 .carbon {
   min-width: 0;
   align-self: start;

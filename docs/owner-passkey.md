@@ -47,10 +47,10 @@ the identity file cannot be unwrapped. The backup brings everything back.
 - **Read secrets now**, with the stock age CLI and no agedrop:
 
   ```sh
-  age -d -i backup.txt secrets/mini/hq/DATABASE_URL.age
+  age -d -i backup.txt secrets/myapp/prod/DATABASE_URL.age
   ```
 
-  or with agedrop: `agedrop pull mini/hq DATABASE_URL --identity backup.txt --to -`.
+  or with agedrop: `agedrop pull myapp/prod DATABASE_URL --identity backup.txt --to -`.
 
 - **Unlock the web UI**: **Owner** → *Lost the passkey? Unlock with the backup*, then paste it.
 - **Set up a new passkey**: unlock with the backup, then **Set up a new passkey for <name>**. It reuses the

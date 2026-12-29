@@ -49,6 +49,7 @@
               <li><a href="#how">How it works</a></li>
               <li><a href="#open-source">Open source</a></li>
               <li><a href="#faq">FAQ</a></li>
+              <li><a href="https://github.com/lipelix/agedrop/blob/main/docs/README.md">Docs</a></li>
             </ul>
           </nav>
 
@@ -58,7 +59,7 @@
               <span class="stamp__fine">follow the repo</span>
             </a>
             <svg class="postmark" viewBox="0 0 220 120" role="img" aria-labelledby="postmark-t">
-              <title id="postmark-t">Draft spec v0 · first release in progress</title>
+              <title id="postmark-t">Version 0.1 on npm · draft spec v0</title>
               <defs>
                 <path id="pm-ring" d="M160 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
               </defs>
@@ -69,7 +70,7 @@
               <circle cx="160" cy="60" r="52" />
               <circle cx="160" cy="60" r="34" />
               <text class="postmark__ring">
-                <textPath href="#pm-ring">DRAFT SPEC V0 · FIRST RELEASE IN PROGRESS ·</textPath>
+                <textPath href="#pm-ring">VERSION 0.1 ON NPM · DRAFT SPEC V0 · MIT ·</textPath>
               </text>
               <text class="postmark__mid" x="160" y="57" text-anchor="middle">AGEDROP</text>
               <text class="postmark__mid" x="160" y="72" text-anchor="middle">.DEV</text>
@@ -102,8 +103,8 @@
             </p>
             <div class="front__actions">
               <a class="btn" href="#how">See how it works</a>
-              <a class="front__link" href="https://github.com/lipelix/agedrop/blob/main/SPEC.md">
-                Read the spec
+              <a class="front__link" href="https://github.com/lipelix/agedrop/blob/main/docs/getting-started.md">
+                Get started
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" /></svg>
               </a>
             </div>
@@ -210,8 +211,13 @@
               <div class="step__text">
                 <h3 class="step__title"><span class="step__n">2</span> An agent files a request</h3>
                 <p>
-                  A script or an AI agent that needs a value writes a small request file: scope, name, reason, and
-                  optionally how to generate it. The file holds no secret, so an agent can safely commit it.
+                  A script or an AI agent that needs a value writes a small request file: scope, name and reason. The
+                  file holds no secret, so an agent can safely commit it.
+                </p>
+                <p>
+                  <code>generate</code> is optional. It is a command that makes the value, for secrets nobody has yet,
+                  such as a signing key. The agent only suggests it. It runs on your machine, if you say yes.
+                  <a href="https://github.com/lipelix/agedrop/blob/main/docs/requests.md#what-generate-is-for">More about generate</a>
                 </p>
               </div>
               <pre class="carbon"><code><span class="cm"># requests/r7k2.toml</span>
@@ -225,15 +231,16 @@
               <div class="step__text">
                 <h3 class="step__title"><span class="step__n">3</span> You answer it</h3>
                 <p>
-                  Paste the value in the CLI or on a static web page. It is encrypted on your device to the scope's
-                  public keys, and the same commit deletes the request. Writing needs no private key at all, so CI and
+                  Accept the suggested command, or paste a value in the CLI or on a static web page. It is encrypted on
+                  your device to the scope's public keys, and the same commit deletes the request. Writing needs no private key at all, so CI and
                   teammates can add secrets too.
                 </p>
               </div>
               <pre
                 class="carbon"
               ><code><span class="hp">$</span> <span class="hc">agedrop</span> <span class="hs">fulfil</span> <span class="ha">r7k2</span>
-<span class="ho">value:</span> <span class="hm">••••••••••••</span>
+<span class="ho">generate:</span> <span class="hq">openssl ecparam -genkey …</span>
+<span class="ho">run the generate command above? [y/N]</span> <span class="ha">y</span>
 <span class="hk">✓</span> <span class="ha">secrets/mini/hq/VAPID_PRIVATE_KEY.age</span>
 <span class="hk">✓</span> <span class="ho">removed</span> <span class="ha">requests/r7k2.toml</span>
 <span class="hp">$</span> <span class="hc">git</span> <span class="hs">push</span></code></pre>
@@ -383,8 +390,10 @@
           <details class="qa">
             <summary>Can I use it today?</summary>
             <p>
-              Not yet. The file format is a public draft, and the CLI and web UI are being built in the open. The first
-              release, v0.1, ships the CLI, requests, rekey and the web UI. Follow the repo to hear when it lands.
+              Yes. Version 0.1 has the CLI, requests, rekey and the web UI. Install it with
+              <code>npm install -g agedrop</code> and follow
+              <a href="https://github.com/lipelix/agedrop/blob/main/docs/getting-started.md">Getting started</a>. The file format is still a draft, so it may change
+              before version 1. Your files stay readable with the <code>age</code> CLI either way.
             </p>
           </details>
           <details class="qa">
@@ -446,6 +455,7 @@
       </fieldset>
       <p class="footer__links">
         <a href="https://app.agedrop.dev">Web app</a>
+        <a href="https://github.com/lipelix/agedrop/blob/main/docs/README.md">Docs</a>
         <a href="https://github.com/lipelix/agedrop/blob/main/SPEC.md">Spec</a>
         <a href="https://github.com/lipelix/agedrop">GitHub</a>
         <a href="https://github.com/lipelix/agedrop/blob/main/LICENSE">MIT</a>

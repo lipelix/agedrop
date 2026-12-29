@@ -9,75 +9,101 @@ holders of a private key can read one, and an AI agent can ask for a secret with
   the machines that use it. The agent never receives it.
 - **No lock-in.** Each secret is its own armored age file, and every file decrypts with the stock `age` CLI.
 
+**[Documentation](docs/README.md)** · [Getting started](docs/getting-started.md) ·
+[Commands](docs/cli.md) · [Web UI](https://app.agedrop.dev)
+
 Status: **v0.1, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
+
+## How it works
+
+1. Every person, server and CI system has a key pair. Public keys are in the repository. Each private key stays on
+   its own machine.
+2. `agedrop.toml` says which keys can read which *scope*. A scope is one place that uses secrets, such as
+   `myapp/prod`.
+3. Adding a secret encrypts it to the public keys of its scope and saves it as `secrets/myapp/prod/STRIPE_KEY.age`. You
+   commit and push it like any other file.
+4. The server pulls the repository and starts the app with `agedrop exec`. That decrypts the scope with the server's
+   own key and passes the values to the app as environment variables.
+
+[Concepts](docs/concepts.md) explains each part.
 
 ## Quickstart
 
-You need Node.js 22.12 or newer and git. Run it in a new git repository, or in the one you deploy from.
+You need Node.js 22.12 or newer and git. Run this in a new private git repository, or in the one you deploy from.
 
 ```sh
-npx agedrop init --owner alice          # agedrop.toml, agedrop.lock and .gitignore lines for .env files
-npx agedrop keygen alice --kind owner   # ~/.config/agedrop/identity and recipients/alice.pub
-npx agedrop protect                     # a pre-commit hook that refuses plaintext secrets and private keys
+npm install -g agedrop
+agedrop init --owner alice          # agedrop.toml, agedrop.lock and .gitignore lines for .env files
+agedrop keygen alice --kind owner   # your private key in ~/.config/agedrop/identity, and recipients/alice.pub
+agedrop protect                     # a commit hook that refuses plaintext secrets and private keys
 ```
 
-Add a scope (a deployment target) to `agedrop.toml`:
+Back up `~/.config/agedrop/identity` now, in a password manager or on paper. Without it you cannot read your secrets.
+
+Add a scope to `agedrop.toml`:
 
 ```toml
-[scopes."laptop/app"]
+[scopes."myapp/dev"]
 recipients = ["owners"]
 ```
 
-Then add, list and use secrets:
+Then add a secret and use it:
 
 ```sh
-npx agedrop add laptop/app STRIPE_KEY          # reads the value without echo, writes secrets/laptop/app/STRIPE_KEY.age
-npx agedrop ls                                 # every secret, its last change and whether it needs rekey
-npx agedrop exec laptop/app -- npm start       # runs the command with the scope's values in its environment
-npx agedrop pull laptop/app --env .env         # or writes them to an env file (mode 600)
+agedrop add myapp/dev STRIPE_KEY       # asks for the value without showing it
+agedrop exec myapp/dev -- npm start    # runs the command with STRIPE_KEY in its environment
+agedrop ls                             # lists secrets, who changed them last, and whether they need a rekey
 git add . && git commit -m "chore(secrets): add STRIPE_KEY" && git push
 ```
 
-Install it globally with `npm install -g agedrop` to drop the `npx`. Without agedrop, `age` reads the same file:
+[Getting started](docs/getting-started.md) goes on to a server that reads its own secrets. [Guides](docs/guides.md)
+cover GitHub Actions, Docker Compose, systemd, rotation, and importing a `.env` file.
+
+Without agedrop, the stock `age` CLI reads the same file:
 
 ```sh
-age -d -i ~/.config/agedrop/identity secrets/laptop/app/STRIPE_KEY.age
+age -d -i ~/.config/agedrop/identity secrets/myapp/dev/STRIPE_KEY.age
 ```
 
-### Another machine
+## Requests from an agent
 
-On a server, `agedrop keygen mini --kind machine` creates the server's identity and `recipients/mini.pub`. Add
-`mini` to a group and the group to a scope in `agedrop.toml`, then run `agedrop rekey` where your owner identity
-is, so the existing secrets are encrypted to the server too. Commit and push. The server can now
-`agedrop exec <scope> -- <cmd>`.
-
-For CI, `agedrop keygen github-actions --kind ci --out -` prints an identity: store it as the CI secret
-`AGEDROP_IDENTITY` and do not keep a copy.
-
-### Requests from an agent
+An AI agent that needs a secret files a request, a small file that says what is needed and why. It holds no value:
 
 ```sh
-agedrop request laptop/app DATABASE_URL --reason "Postgres for the app"   # no value, no key needed
-git add requests && git commit -m "chore(secrets): request DATABASE_URL" && git push
+agedrop request myapp/dev SESSION_SECRET \
+  --reason "Signs login cookies; any random value works" \
+  --generate "openssl rand -base64 32"
+git add requests && git commit -m "chore(secrets): request SESSION_SECRET" && git push
 ```
 
-You answer with `agedrop fulfil <id>` or in the web UI. `agedrop init --ci github` writes a workflow that notifies
-you about new requests through ntfy, a webhook or Web Push. See [docs/agents.md](docs/agents.md) and
-[docs/notifications.md](docs/notifications.md).
+You answer it with `agedrop fulfil <id>` or in the web UI. The value is encrypted straight to the machines that use it,
+and the agent never sees it.
 
-Where an agent's commands run with the values, keep them out of what it reads back:
+**What is `--generate`?** Some secrets already exist somewhere, like an API key from a provider. You paste those. Others
+only have to be random and in the right format, like this cookie-signing key. For these, the agent can suggest the
+command that makes one. It does not run it, because it would then know the value. `agedrop fulfil` shows you the command
+and asks; if you say yes, it runs on your machine and the output is encrypted without being shown. Leave `--generate` out
+when the value comes from somebody else.
+
+- [Requests](docs/requests.md) has every field, and which commands are safe to accept.
+- [Requesting secrets from an agent](docs/agents.md) has a text to paste into your agent's instructions.
+- [Notifications](docs/notifications.md) tell you about new requests through ntfy, a webhook or Web Push. Set them up
+  with `agedrop init --ci github`.
+
+When an agent runs commands that have the values, keep them out of what it reads back:
 
 ```sh
-agedrop exec laptop/app --redact -- npm test   # prints [REDACTED:DATABASE_URL] instead of the value
+agedrop exec myapp/dev --redact -- npm test   # prints [REDACTED:SESSION_SECRET] instead of the value
 ```
 
 `redact = true` under the scope in `agedrop.toml` makes that the default and refuses `--no-redact`.
 
-### Web UI
+## Web UI
 
 [app.agedrop.dev](https://app.agedrop.dev) is a static page: no agedrop server, and no third-party code. Paste a
-fine-grained GitHub token scoped to your secrets repositories, then list secrets, add them and answer requests from a phone.
-Reading a value in the browser uses an owner identity wrapped by a passkey ([docs/owner-passkey.md](docs/owner-passkey.md)).
+fine-grained GitHub token limited to your secrets repository, then list secrets, add them and answer requests from a
+phone. See [Web UI](docs/web-ui.md). Reading a value there needs an owner's key, unlocked with a passkey
+([Owner passkey](docs/owner-passkey.md)).
 
 ## Commands
 
@@ -98,7 +124,7 @@ Reading a value in the browser uses an owner identity wrapped by a passkey ([doc
 | `exec <scope> [--redact] -- <cmd>`         | yes (host)          | runs a command with the scope's values in its environment, optionally masked in its output |
 | `rekey [scope]`                            | yes (owner)         | re-encrypts stale secrets to the current recipients         |
 
-`agedrop <command> --help` shows each command's options.
+Every option is in the [command reference](docs/cli.md) and in `agedrop <command> --help`.
 
 ## Threat model in brief
 
@@ -111,8 +137,8 @@ Reading a value in the browser uses an owner identity wrapped by a passkey ([doc
   commits. `agedrop ls` shows who changed each secret last.
 - **Removing a recipient does not revoke history.** Old commits stay readable with the removed key. Rotate the
   values that key could read; `rekey` lists them.
-- **Requests are untrusted input.** A request's reason is a claim, and its `generate` hint is a command written by
-  the requester. `fulfil` runs it only after you confirm.
+- **Requests are untrusted input.** A request's reason is a claim, and its `generate` command was written by the
+  requester. `fulfil` runs it only after you confirm, so [read it first](docs/requests.md#read-the-command-first).
 - **Redaction is hygiene, not isolation.** `exec --redact` keeps values out of a command's output; the command still
   has them and can send them elsewhere.
 - **Not in scope:** protecting a secret from processes that run as the same OS user on a machine that holds its

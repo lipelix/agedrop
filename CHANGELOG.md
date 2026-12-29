@@ -6,6 +6,16 @@ the CLI; such changes are marked **Breaking**.
 
 ## [Unreleased]
 
+### Added
+
+- Documentation in [docs/](docs/README.md): getting started, concepts, requests (with what `generate` is for), guides,
+  web UI, command reference and troubleshooting.
+
+### Fixed
+
+- The README's quickstart installs agedrop first. With `npx` alone, the hook from `agedrop protect` could not find
+  `agedrop` and refused the first commit.
+
 ## [0.1.0] - 2026-11-18
 
 First release. The format is draft v0 ([SPEC.md](SPEC.md)).
