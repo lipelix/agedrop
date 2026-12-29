@@ -1,7 +1,7 @@
 # agedrop documentation
 
 agedrop keeps each secret as an [age](https://age-encryption.org)-encrypted file in your git repository. Anyone with the
-public keys can add one. AI agents can ask for a secret and never see its value. Version 0.1 is on npm and usable; the
+public keys can add one. AI agents can ask for a secret and never see its value. Version 0.2 is on npm and usable; the
 format is draft v0 and may change before v1.
 
 New here? Read [Getting started](getting-started.md), then [Concepts](concepts.md).

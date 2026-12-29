@@ -6,6 +6,8 @@ the CLI; such changes are marked **Breaking**.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 ### Added
 
 - Documentation in [docs/](docs/README.md): getting started, concepts, requests (with what `generate` is for), guides,
@@ -55,5 +57,6 @@ First release. The format is draft v0 ([SPEC.md](SPEC.md)).
   The owner backup can be saved in the browser's passwords and unlocks the identity when the passkey is not at
   hand.
 
-[Unreleased]: https://github.com/lipelix/agedrop/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/lipelix/agedrop/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/lipelix/agedrop/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/lipelix/agedrop/releases/tag/v0.1.0

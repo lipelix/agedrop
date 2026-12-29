@@ -54,7 +54,7 @@ steps:
   - uses: actions/setup-node@v4
     with:
       node-version: 22
-  - run: npx --yes agedrop@0.1.0 exec myapp/ci -- ./deploy.sh
+  - run: npx --yes agedrop@0.2.0 exec myapp/ci -- ./deploy.sh
     env:
       AGEDROP_IDENTITY: ${{ secrets.AGEDROP_IDENTITY }}
 ```

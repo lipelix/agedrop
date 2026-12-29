@@ -12,7 +12,7 @@ holders of a private key can read one, and an AI agent can ask for a secret with
 **[Documentation](https://doc.agedrop.dev)** · [Getting started](https://doc.agedrop.dev/getting-started) ·
 [Commands](https://doc.agedrop.dev/cli) · [Web UI](https://app.agedrop.dev)
 
-Status: **v0.1, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
+Status: **v0.2, format draft v0.** The format is in [SPEC.md](SPEC.md). Breaking changes are possible until v1.
 
 ## How it works
 

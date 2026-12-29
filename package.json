@@ -1,6 +1,6 @@
 {
   "name": "agedrop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Secrets as age files in git: write with public keys only, read with a private key, agents request and never see values.",
   "keywords": [
     "age",
