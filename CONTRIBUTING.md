@@ -5,7 +5,7 @@ Issues and pull requests are welcome. For a security problem, follow [SECURITY.m
 ## Ground rules
 
 - [SPEC.md](SPEC.md) is the format. A change to the format or to a command's behaviour changes SPEC.md first, in
-  the same pull request, and the two stay in sync.
+  the same pull request, and the two stay in sync. A change to a command also updates [docs/cli.md](docs/cli.md).
 - [docs/decisions.md](docs/decisions.md) records why things are the way they are. Append a dated entry for a new
   decision; do not rewrite old ones.
 - Every secret file must decrypt with the stock `age` CLI. `test/age-cli.test.ts` guards this.
@@ -42,6 +42,7 @@ Run the CLI from a checkout with `npm run build && node dist/cli/main.js <comman
 | `site/`     | the landing page (agedrop.dev)                              |
 | `test/`     | unit, CLI and age compatibility tests                       |
 | `e2e/`      | Playwright tests for the web UI                             |
+| `docs/`     | user documentation, and the decision log                    |
 | `infra/`    | OpenTofu for Cloudflare Pages, DNS and the GitHub settings  |
 
 ## Pull requests
