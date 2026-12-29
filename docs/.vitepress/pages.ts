@@ -127,6 +127,7 @@ export const notOnTheSite = [
   "README.md",
   "AGENTS.md",
   "CONTRIBUTING.md",
+  "DESIGN.md",
   "PRODUCT.md",
   "SECURITY.md",
   "docs/decisions.md",

@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vitepress";
 import { headersFile } from "./headers.js";
-import { carbon, classesNotStyles, commands } from "./highlight.js";
+import { classesNotStyles, commands, twoInks } from "./highlight.js";
 import { githubSlug, REPOSITORY, ROOT, siteHref } from "./links.js";
 import { groups, notOnTheSite, pages } from "./pages.js";
 import { renderSequence } from "./sequence.js";
@@ -16,12 +16,12 @@ const ORIGIN = "https://doc.agedrop.dev";
 const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
   version: string;
 };
-const favicon = readFileSync(join(ROOT, "web/public/favicon.svg"), "utf8").trim();
+const favicon = readFileSync(join(ROOT, "site/assets/mark.svg"), "utf8").trim();
 const bySource = new Map(pages.map((page) => [page.file, page]));
 
 const mark =
-  '<svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="21" rx="2"/>' +
-  '<path d="M2 3 16 14 30 3"/><circle cx="16" cy="14" r="3.2"/></svg>';
+  '<svg class="mark" viewBox="0 0 34 24" aria-hidden="true"><circle class="mark__red" cx="12" cy="12" r="11"/>' +
+  '<circle class="mark__cyan" cx="22" cy="12" r="11"/></svg>';
 
 export default defineConfig({
   title: "agedrop docs",
@@ -38,6 +38,7 @@ export default defineConfig({
   metaChunk: true,
   appearance: { disableTransition: false }, // true injects a <style>, which the CSP blocks
   sitemap: { hostname: ORIGIN },
+  vite: { build: { assetsInlineLimit: 0 } }, // Vite puts small fonts in the CSS as data: URLs, which the CSP blocks
 
   head: [
     [
@@ -48,14 +49,14 @@ export default defineConfig({
         href: `data:image/svg+xml,${encodeURIComponent(favicon)}`,
       },
     ],
-    ["meta", { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#a9bdd6" }],
-    ["meta", { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#0b1424" }],
+    ["meta", { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fcfcfd" }],
+    ["meta", { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#0f1117" }],
     ["meta", { property: "og:type", content: "article" }],
     ["meta", { property: "og:site_name", content: "agedrop docs" }],
   ],
 
   markdown: {
-    theme: carbon,
+    theme: twoInks,
     codeTransformers: [commands, classesNotStyles],
     anchor: { slugify: githubSlug },
     config(md) {
@@ -76,6 +77,17 @@ export default defineConfig({
           ? renderSequence(token.content)
           : fence(tokens, index, ...rest);
       };
+      const inlineCode = md.renderer.rules.code_inline;
+      if (!inlineCode) throw new Error("markdown-it has no code_inline rule");
+      md.renderer.rules.code_inline = (tokens, index, ...rest) => {
+        // An option must not break after its hyphens; code too long for a table column may wrap in it.
+        const html = inlineCode(tokens, index, ...rest).replace(
+          /(?<=[\s>[|])--?[a-z][\w-]*/g,
+          '<span class="option">$&</span>',
+        );
+        const long = (tokens[index]?.content.length ?? 0) > 25;
+        return long ? html.replace("<code", '<code class="long"') : html;
+      };
       md.renderer.rules.table_open = () =>
         '<div class="table" role="region" aria-label="Table" tabindex="0"><table>\n';
       md.renderer.rules.table_close = () => "</table></div>\n";
@@ -88,7 +100,9 @@ export default defineConfig({
   },
 
   transformHead({ page, pageData, assets }) {
-    const font = assets.find((asset) => /archivo-latin-wdth-normal\.[\w-]+\.woff2$/.test(asset));
+    const font = assets.find((asset) =>
+      /host-grotesk-latin-wght-normal\.[\w-]+\.woff2$/.test(asset),
+    );
     if (font === undefined) throw new Error("the page font is not among the built assets");
     const url = `${ORIGIN}/${page === "index.md" ? "" : page.replace(/\.md$/, "")}`;
     return [
@@ -114,6 +128,11 @@ export default defineConfig({
       throw new Error(
         `list these in docs/.vitepress/pages.ts, as a page or as not on the site: ${missing.join(", ")}`,
       );
+    }
+    const assets = join(outDir, "assets");
+    for (const file of readdirSync(assets).filter((name) => name.endsWith(".css"))) {
+      if (readFileSync(join(assets, file), "utf8").includes("url(data:font"))
+        throw new Error(`${file} has a font as a data: URL, which the site's CSP would block`);
     }
     const html = readdirSync(outDir)
       .filter((file) => file.endsWith(".html"))
@@ -141,7 +160,7 @@ export default defineConfig({
     editLink: { pattern: `${REPOSITORY}/edit/main/:path`, text: "Edit this page on GitHub" },
     externalLinkIcon: false,
     notFound: {
-      code: "404 · return to sender",
+      code: "404",
       title: "No page at this address",
       quote: "It may have moved. Search the docs, or start from the overview.",
       linkText: "Go to the overview",

@@ -1,105 +1,95 @@
-/* doc.agedrop.dev · the letter beside its envelope
- * Same world as the landing page (site/styles.css): the sidebar is the envelope with its security tint, the page is
- * the sheet of paper, code is dark carbon paper. Tokens are the landing page's; keep the two in step.
+/* doc.agedrop.dev · the two inks of the landing page, with the volume down
+ * A white page where an ink appears only when it says something: red marks where you are, cyan what is a name or an
+ * option. Tokens are copied from site/styles.css; keep the two in step.
  */
 
 :root {
   color-scheme: light;
 
-  /* paper, desk, ink: values from site/styles.css */
-  --color-paper: light-dark(oklch(98.6% 0.005 240), oklch(26% 0.028 255));
-  --color-paper-shade: light-dark(oklch(94.5% 0.012 242), oklch(30% 0.03 255));
-  --color-carbon: light-dark(oklch(95.2% 0.018 246), oklch(30% 0.03 250));
-  --color-window: light-dark(oklch(96.4% 0.014 236), oklch(30% 0.032 248));
-  --color-ground: light-dark(oklch(80.5% 0.045 248), oklch(13% 0.03 258));
-  --color-tint-ink: light-dark(oklch(55% 0.075 254), oklch(26% 0.05 256));
-  --color-ink: light-dark(oklch(22% 0.035 258), oklch(95% 0.008 250));
-  --color-ink-2: light-dark(oklch(33% 0.035 258), oklch(87% 0.014 250));
-  --color-muted: light-dark(oklch(45% 0.035 256), oklch(74% 0.02 250));
-  --color-rule: light-dark(oklch(84% 0.02 248), oklch(39% 0.03 252));
-  --color-rule-strong: light-dark(oklch(62% 0.04 252), oklch(54% 0.04 252));
-  --color-stamp: light-dark(oklch(41% 0.17 263), oklch(47% 0.17 263));
-  --color-stamp-hover: light-dark(oklch(35% 0.16 263), oklch(53% 0.17 263));
-  --color-stamp-ink: oklch(98.6% 0.005 240);
-  --color-label: light-dark(oklch(55% 0.19 32), oklch(66% 0.17 36));
-  --color-focus: light-dark(oklch(41% 0.17 263), oklch(78% 0.12 255));
-  --color-accent-text: light-dark(oklch(41% 0.17 263), oklch(80% 0.1 255));
-  --color-accent-text-hover: light-dark(oklch(30% 0.15 263), oklch(90% 0.06 255));
-  --color-carbon-dark: light-dark(oklch(27% 0.065 258), oklch(16% 0.035 258));
-  --color-carbon-dark-rule: light-dark(oklch(42% 0.07 258), oklch(34% 0.05 258));
-  --color-on-carbon: oklch(95% 0.012 245);
-  --color-on-carbon-muted: oklch(76% 0.03 250);
+  /* values from site/styles.css */
+  --red: #ff4338;
+  --cyan: #27c3e0;
+  --on-ink-color: #15171c;
+
+  --paper: light-dark(#fcfcfd, #0f1117);
+  --wash: light-dark(#eef2f6, #1b1e27);
+  --ink: light-dark(#15171c, #f1f3f6);
+  --ink-2: light-dark(#30343d, #d0d5de);
+  --soft: light-dark(#565c68, #a4acba);
+  --line: light-dark(#d9dde4, #333845);
+  --red-text: light-dark(#c01408, #ff8d85);
+  --cyan-text: light-dark(#00687d, #62d5ea);
+  --focus: light-dark(#00687d, #62d5ea);
 
   /* code roles, see highlight.ts */
-  --hl-text: var(--color-on-carbon);
-  --hl-ground: var(--color-carbon-dark);
-  --hl-comment: oklch(73% 0.03 250);
-  --hl-prompt: oklch(73% 0.03 250);
-  --hl-output: oklch(80% 0.02 250);
-  --hl-cmd: oklch(80% 0.12 252);
-  --hl-sub: oklch(97% 0.008 250);
-  --hl-flag: oklch(82% 0.09 305);
-  --hl-str: oklch(86% 0.11 78);
-  --hl-arg: oklch(86% 0.08 195);
-  --hl-head: oklch(82% 0.11 35);
-  --hl-key: oklch(80% 0.12 252);
+  --hl-text: var(--ink);
+  --hl-ground: var(--wash);
+  --hl-comment: var(--soft);
+  --hl-prompt: var(--soft);
+  --hl-output: var(--soft);
+  --hl-cmd: var(--ink);
+  --hl-sub: var(--ink);
+  --hl-flag: var(--cyan-text);
+  --hl-str: var(--red-text);
+  --hl-arg: var(--ink);
+  --hl-head: var(--ink);
+  --hl-key: var(--cyan-text);
 
-  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-type: "Courier Prime", "Courier New", monospace;
-  --measure: 36rem;
+  --measure: 40rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* VitePress, on those tokens */
-  --vp-font-family-base: var(--font-sans);
-  --vp-font-family-mono: var(--font-type);
+  --vp-font-family-base: "Host Grotesk Variable", "Host Grotesk", system-ui, sans-serif;
+  --vp-font-family-mono:
+    "Google Sans Code Variable", "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
 
-  --vp-c-bg: var(--color-paper);
-  --vp-c-bg-alt: var(--color-paper-shade);
-  --vp-c-bg-elv: var(--color-paper);
-  --vp-c-bg-soft: var(--color-paper-shade);
-  --vp-c-border: var(--color-rule-strong);
-  --vp-c-divider: var(--color-rule);
-  --vp-c-gutter: var(--color-rule);
-  --vp-c-text-1: var(--color-ink);
-  --vp-c-text-2: var(--color-muted);
-  --vp-c-text-3: var(--color-muted);
-  --vp-c-brand-1: var(--color-accent-text);
-  --vp-c-brand-2: var(--color-accent-text-hover);
-  --vp-c-brand-3: var(--color-stamp);
-  --vp-c-brand-soft: color-mix(in oklab, var(--color-accent-text) 14%, transparent);
-  --vp-c-default-soft: var(--color-carbon);
+  --vp-c-bg: var(--paper);
+  --vp-c-bg-alt: var(--wash);
+  --vp-c-bg-elv: var(--paper);
+  --vp-c-bg-soft: var(--wash);
+  --vp-c-border: var(--soft);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--soft);
+  --vp-c-text-3: var(--soft);
+  --vp-c-brand-1: var(--ink);
+  --vp-c-brand-2: var(--ink);
+  --vp-c-brand-3: var(--red);
+  --vp-c-brand-soft: color-mix(in oklab, var(--red) 16%, transparent);
+  --vp-c-default-soft: var(--wash);
 
-  --vp-nav-bg-color: var(--color-paper);
-  --vp-local-nav-bg-color: var(--color-paper);
-  --vp-sidebar-bg-color: var(--color-ground);
+  --vp-nav-bg-color: var(--paper);
+  --vp-local-nav-bg-color: var(--paper);
+  --vp-sidebar-bg-color: var(--paper);
   --vp-sidebar-width: 280px;
-  --vp-layout-top-height: 13px; /* one line of the tint */
 
-  --vp-code-font-size: 0.9375em;
-  --vp-code-line-height: 1.6;
-  --vp-code-color: var(--color-ink);
-  --vp-code-bg: var(--color-carbon);
-  --vp-code-block-bg: var(--color-carbon-dark);
-  --vp-code-block-color: var(--color-on-carbon);
-  --vp-code-lang-color: var(--color-on-carbon-muted);
-  --vp-code-copy-code-bg: var(--color-carbon-dark);
-  --vp-code-copy-code-hover-bg: var(--color-carbon-dark);
-  --vp-code-copy-code-border-color: var(--color-carbon-dark-rule);
-  --vp-code-copy-code-hover-border-color: var(--color-on-carbon-muted);
-  --vp-code-copy-code-active-text: var(--color-on-carbon);
+  --vp-code-font-size: 0.92em;
+  --vp-code-line-height: 1.7;
+  --vp-code-color: var(--ink);
+  --vp-code-bg: var(--wash);
+  --vp-code-block-bg: var(--wash);
+  --vp-code-block-color: var(--ink);
+  --vp-code-lang-color: var(--soft);
+  --vp-code-copy-code-bg: var(--paper);
+  --vp-code-copy-code-hover-bg: var(--paper);
+  --vp-code-copy-code-border-color: var(--line);
+  --vp-code-copy-code-hover-border-color: var(--ink);
+  --vp-code-copy-code-active-text: var(--ink);
 
-  --vp-local-search-bg: var(--color-paper);
-  --vp-local-search-result-bg: var(--color-paper);
-  --vp-local-search-result-border: var(--color-rule);
-  --vp-local-search-result-selected-bg: var(--color-paper-shade);
-  --vp-local-search-result-selected-border: var(--color-accent-text);
-  --vp-local-search-highlight-bg: var(--color-stamp);
-  --vp-local-search-highlight-text: var(--color-stamp-ink);
+  --vp-local-search-bg: var(--paper);
+  --vp-local-search-result-bg: var(--paper);
+  --vp-local-search-result-border: var(--line);
+  --vp-local-search-result-selected-bg: var(--wash);
+  --vp-local-search-result-selected-border: var(--ink);
+  --vp-local-search-highlight-bg: var(--red);
+  --vp-local-search-highlight-text: var(--on-ink-color);
 }
 
 html {
-  scrollbar-color: var(--color-rule-strong) transparent;
-  scroll-padding-top: 134px; /* where VitePress scrolls a linked heading to; Safari may do it itself, under the bar */
+  scrollbar-color: var(--soft) transparent;
+  scroll-padding-top: 121px; /* where VitePress scrolls a linked heading to; Safari may do it itself, under the bar */
 }
 
 html.dark {
@@ -107,70 +97,16 @@ html.dark {
 }
 
 ::selection {
-  background: var(--color-stamp);
-  color: var(--color-stamp-ink);
+  background: var(--red);
+  color: var(--on-ink-color);
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-focus);
+:focus-visible,
+button:focus-visible,
+.DocSearch-Button.DocSearch-Button:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* ---------- the envelope: one line of tint on top, and the sidebar ---------- */
-html::before,
-html::after,
-.VPSidebar::before,
-.VPSidebar::after {
-  content: "";
-  position: fixed;
-  background: var(--color-ground);
-  pointer-events: none;
-}
-
-html::before,
-html::after {
-  z-index: var(--vp-z-index-layout-top);
-  inset: 0 0 auto;
-  height: var(--vp-layout-top-height);
-}
-
-html::after,
-.VPSidebar::after {
-  background: var(--color-tint-ink);
-  mask: url("../../../site/assets/tint.svg") 0 0 / 768px auto repeat;
-  opacity: 0.6;
-}
-
-.VPSidebar::before,
-.VPSidebar::after {
-  z-index: -1;
-  inset: 0;
-}
-
-.VPSidebar::after {
-  mask-position: 0 -1px; /* so that the logo's bar ends between two rows */
-}
-
-@media (min-width: 960px) {
-  .VPSidebar.VPSidebar {
-    --edge: 20px;
-    padding-right: 20px;
-    padding-left: var(--edge);
-    background: transparent;
-    box-shadow: inset -14px 0 14px -14px oklch(22% 0.035 258 / 0.35);
-  }
-
-  .VPSidebar .curtain {
-    margin-right: -20px;
-    margin-left: calc(-1 * var(--edge));
-  }
-}
-
-@media (min-width: 1440px) {
-  .VPSidebar.VPSidebar {
-    --edge: max(20px, calc((100vw - var(--vp-layout-max-width)) / 2 + 20px));
-  }
+  border-radius: 4px;
 }
 
 /* ---------- nav ---------- */
@@ -178,139 +114,164 @@ html::after,
   border: 0;
   font-size: 1.25rem;
   font-weight: 760;
-  font-stretch: 112%;
   letter-spacing: -0.02em;
 }
 
 .mark {
   display: inline-block;
   margin-right: 0.5rem;
-  width: 1.6rem;
-  vertical-align: -0.12em;
-  fill: none;
-  stroke: var(--color-accent-text);
-  stroke-width: 2;
-  stroke-linejoin: round;
+  width: 34px;
+  height: 24px;
+  vertical-align: -0.3em;
+  isolation: isolate;
 }
 
 .mark circle {
-  fill: var(--color-label);
-  stroke: none;
+  mix-blend-mode: multiply; /* two inks on paper; in dark mode two lights on black */
+}
+
+.dark .mark circle {
+  mix-blend-mode: screen;
+}
+
+.mark__red {
+  fill: var(--red);
+}
+
+.mark__cyan {
+  fill: var(--cyan);
 }
 
 .mark__docs {
-  font-family: var(--font-type);
-  font-size: 1.0625rem;
-  font-weight: 400;
-  font-stretch: 100%;
-  letter-spacing: 0;
+  font-weight: 420;
 }
 
-/* ---------- sidebar: the page list in the envelope's window ---------- */
-.VPSidebar .nav {
-  border: 1.5px solid var(--color-rule-strong);
-  border-radius: 10px;
-  margin-top: 4px;
-  padding: 10px 20px 4px;
-  background: var(--color-window);
-  box-shadow:
-    inset 0 2px 6px oklch(22% 0.035 258 / 0.08),
-    inset 0 0 0 4px oklch(from var(--color-paper) l c h / 0.7);
+.VPNavBar .divider {
+  --vp-c-gutter: var(--ink);
+}
+
+.VPNav .VPNavBar .divider-line {
+  height: 2px;
+}
+
+.VPLocalNav.VPLocalNav {
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (max-width: 1279px) {
+  .VPNavBar .divider {
+    --vp-c-gutter: transparent; /* one rule, below both bars */
+  }
+}
+
+.VPNavBar .VPNavBarMenuLink {
+  font-size: 1rem;
+  font-weight: 560;
+}
+
+.VPNavBarSearchButton.VPNavBarSearchButton,
+.DocSearch-Button.DocSearch-Button {
+  border-radius: 999px;
+}
+
+.VPLocalSearchBox .title {
+  line-height: 1.4;
+}
+
+.VPLocalSearchBox .search-input::-webkit-search-cancel-button {
+  display: none; /* the box has its own */
+}
+
+/* ---------- the page list ---------- */
+.VPSidebar .group + .group {
+  border: 0;
+  padding-top: 0;
 }
 
 .VPSidebar .VPSidebarItem.level-0 {
-  padding-bottom: 14px;
-}
-
-.VPSidebar .nav .group {
-  width: auto;
-}
-
-.VPSidebar .group + .group {
-  border-top: 1px solid var(--color-rule);
-  padding-top: 10px;
+  padding-bottom: 1.5rem;
 }
 
 .VPSidebar .VPSidebarItem.level-0 > .item > .text {
   padding-bottom: 6px;
-  font-family: var(--font-type);
+  color: var(--ink);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .VPSidebar .VPSidebarItem.level-1 .link {
-  margin-inline: -10px;
-  padding-inline: 10px;
-  border-radius: 4px;
-  transition: background-color 140ms var(--ease-out);
+  margin-inline: -14px 0;
+  border-radius: 999px;
+  padding-inline: 14px;
+  transition: background-color 160ms var(--ease-out);
 }
 
 .VPSidebar .VPSidebarItem.level-1 .link > .text {
-  color: var(--color-ink);
-  font-size: 0.9375rem;
+  padding: 5px 0;
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 420;
 }
 
 .VPSidebar .VPSidebarItem.level-1 .link:hover {
-  background: color-mix(in oklab, var(--color-accent-text) 8%, transparent);
+  background: var(--wash);
 }
 
 .VPSidebar .VPSidebarItem.level-1.is-active .link {
-  background: color-mix(in oklab, var(--color-accent-text) 12%, transparent);
+  background: var(--red);
 }
 
-.VPSidebar .VPSidebarItem.level-1.is-active .link > .text {
-  color: var(--color-accent-text);
-  font-weight: 650;
+.VPSidebar .VPSidebarItem.level-1.is-active > .item .link > .text {
+  color: var(--on-ink-color);
+  font-weight: 660;
 }
 
-/* ---------- the letter ---------- */
+/* ---------- the page ---------- */
 .vp-doc {
   position: relative; /* VitePress sets it in a style attribute, which the CSP leaves out */
-  color: var(--color-ink-2);
+  color: var(--ink-2);
 }
 
 .vp-doc :is(h1, h2, h3, h4, strong, th) {
-  color: var(--color-ink);
+  color: var(--ink);
 }
 
 .vp-doc :is(h1, h2, h3) {
-  font-weight: 760;
-  font-stretch: 112%;
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .vp-doc h1 {
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 3.5rem);
+  font-weight: 790;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 .vp-doc h2 {
-  margin: 3.25rem 0 1rem;
+  margin: 3.5rem 0 1rem;
   border: 0;
   padding: 0;
-  font-size: 1.625rem;
-  line-height: 1.2;
+  font-size: 1.75rem;
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.016em;
 }
 
 .vp-doc h3 {
   margin-top: 2.25rem;
-  font-size: 1.1875rem;
-  font-weight: 700;
-  font-stretch: 106%;
-  letter-spacing: -0.01em;
-  line-height: 1.35;
+  font-size: 1.25rem;
+  font-weight: 720;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
 }
 
 .vp-doc h2 .header-anchor {
   top: 0;
 }
 
-.vp-doc p {
-  line-height: 1.7;
-}
-
 .vp-doc :is(p, li) {
+  font-size: 1.0625rem;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -318,13 +279,24 @@ html::after,
   max-width: var(--measure);
 }
 
+.vp-doc h1 + p {
+  font-size: 1.175rem;
+  line-height: 1.55;
+}
+
+.vp-doc a,
+.vp-doc a > code {
+  color: var(--ink);
+}
+
 .vp-doc a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  font-weight: 560;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
 
 .vp-doc a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
 }
 
 .vp-doc :is(h1, h2, h3) a:not(.header-anchor) {
@@ -332,31 +304,54 @@ html::after,
   font-weight: inherit;
 }
 
+.vp-doc li::marker {
+  color: var(--soft);
+}
+
 .vp-doc :not(pre) > code {
-  border-radius: 3px;
-  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  padding: 0.1em 0.32em;
   overflow-wrap: anywhere;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
+.vp-doc code .option {
+  white-space: nowrap;
+}
+
 .vp-doc :is(h1, h2, h3, h4) > code {
   padding: 0;
   background: none;
-  font-size: 1em;
+  font-size: 0.94em;
   letter-spacing: -0.03em;
 }
 
 .vp-doc blockquote {
-  border: 1px dashed var(--color-rule-strong);
-  border-radius: 4px;
-  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  background: var(--wash);
+}
+
+.vp-doc blockquote code {
+  background: var(--paper);
 }
 
 /* tables: rules between rows only, scrolled inside .table when wider than the page */
 .vp-doc .table {
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   overflow-x: auto;
+}
+
+/* a darker right edge while there is more to scroll to; the first layer moves with the text and covers it at the end */
+.vp-doc .table,
+.vp-doc [class*="language-"] pre {
+  --ground: var(--paper);
+  background:
+    linear-gradient(to left, var(--ground) 40%, transparent) right / 3rem 100% no-repeat local,
+    linear-gradient(to left, light-dark(rgb(21 23 28 / 0.12), rgb(241 243 246 / 0.1)), transparent)
+      right / 1.5rem 100% no-repeat scroll;
 }
 
 .vp-doc .table table {
@@ -373,19 +368,19 @@ html::after,
 
 .vp-doc .table :is(th, td) {
   border: 0;
-  border-bottom: 1px solid var(--color-rule);
-  padding: 0.6rem 1.25rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 1.25rem 0.65rem 0;
   background: none;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   text-align: left;
   vertical-align: top;
 }
 
 .vp-doc .table th {
-  border-bottom-color: var(--color-rule-strong);
-  color: var(--color-ink);
-  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 720;
 }
 
 .vp-doc .table code,
@@ -394,40 +389,34 @@ html::after,
   white-space: nowrap;
 }
 
+.vp-doc .table code.long {
+  white-space: normal;
+}
+
 @media (max-width: 639px) {
-  .vp-doc .table :is(th, td):nth-child(n + 3) {
+  .vp-doc .table :is(th, td):nth-child(3):last-child {
     min-width: 14rem;
   }
 }
 
-/* carbon paper; .vp-code in the selectors outranks VitePress's own token colours */
+/* code on the wash; .vp-code in the selectors outranks VitePress's own token colours */
 .vp-doc div[class*="language-"] {
-  border: 1px solid var(--color-carbon-dark-rule);
-  scrollbar-color: var(--color-carbon-dark-rule) var(--color-carbon-dark);
+  scrollbar-color: var(--soft) transparent;
 }
 
 .vp-doc [class*="language-"] pre {
-  padding: 1rem 0;
-  /* a darker right edge while there is more to scroll to; the first layer moves with the text and covers it at the end */
-  background:
-    linear-gradient(to left, var(--color-carbon-dark) 40%, transparent) right / 3rem 100% no-repeat
-      local,
-    linear-gradient(to left, oklch(10% 0.03 258 / 0.75), transparent) right / 2rem 100% no-repeat
-      scroll;
+  --ground: var(--wash);
+  padding: 1.15rem 0;
 }
 
 .vp-doc .language-md code {
   width: auto;
   white-space: pre-wrap; /* prose to paste */
+  overflow-wrap: anywhere;
 }
 
 .vp-doc [class*="language-"] code {
-  font-size: 0.875rem;
-}
-
-.vp-doc [class*="language-"] ::selection {
-  background: oklch(82% 0.09 245);
-  color: oklch(27% 0.065 258);
+  font-size: 0.9375rem;
 }
 
 .vp-doc [class*="language-"] > button.copy {
@@ -447,17 +436,25 @@ html::after,
     bottom: 8px; /* the last line is usually the short one */
     opacity: 1;
   }
+
+  .vp-doc [class*="language-"] code {
+    padding-right: 56px; /* so that the end of a line can be scrolled out from under the button */
+  }
 }
 
 @media (min-width: 640px) {
   .vp-doc div[class*="language-"] {
-    border-radius: 4px;
+    border-radius: 8px;
   }
 }
 
 @media (max-width: 639px) {
   .vp-doc [class*="language-"] > .lang {
     display: none; /* the code scrolls under it */
+  }
+
+  .vp-doc [class*="language-"] code {
+    font-size: 0.875rem;
   }
 }
 
@@ -507,7 +504,7 @@ html::after,
 
 /* ---------- a sequence of steps, see sequence.ts ---------- */
 .vp-doc .seq {
-  margin: 1.5rem 0;
+  margin: 2rem 0;
 }
 
 .vp-doc .seq__steps {
@@ -521,13 +518,44 @@ html::after,
 
 .seq__who {
   display: block;
-  color: var(--color-muted);
-  font-family: var(--font-type);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .vp-doc .seq__steps {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+    border-radius: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vp-doc .seq__step {
+    margin: 0;
+    padding: 0.7rem 1rem;
+    background: var(--wash);
+    line-height: 1.45;
+  }
+
+  .vp-doc .seq__step--note {
+    background: var(--cyan);
+  }
+
+  .vp-doc .seq__step--self {
+    background: var(--red);
+  }
+
+  .vp-doc :is(.seq__step--note, .seq__step--self),
+  :is(.seq__step--note, .seq__step--self) .seq__who {
+    color: var(--on-ink-color);
+  }
 }
 
 @media (min-width: 768px) {
   .vp-doc .seq {
-    --head: 2.75rem;
+    --head: 3rem;
     position: relative;
     padding-bottom: 1rem;
   }
@@ -548,33 +576,32 @@ html::after,
 
   .seq__lane > span {
     align-self: start;
-    border: 1px solid var(--color-rule-strong);
-    border-radius: 3px;
-    padding: 0.35rem 0.8rem;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-type);
-    line-height: 1.4;
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 660;
+    line-height: 1.5;
   }
 
   .seq__lane::after {
     content: "";
-    margin-top: -0.45rem;
-    border-left: 1px dashed var(--color-rule-strong);
+    margin-top: -0.75rem;
+    border-left: 2px solid var(--line);
   }
 
   .vp-doc .seq__steps {
     position: relative;
     display: grid;
     row-gap: 1rem;
-    padding: calc(var(--head) + 0.75rem) 0 0;
+    padding: calc(var(--head) + 0.5rem) 0 0;
     list-style: none;
   }
 
   .vp-doc .seq__step {
     display: grid;
     justify-items: center;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
     text-align: center;
   }
@@ -593,12 +620,12 @@ html::after,
     margin: 0 0 0 calc((var(--from) - 0.5) / var(--lanes) * 100%);
     width: calc((var(--to) - var(--from)) / var(--lanes) * 100%);
     padding: 0 0.6rem 0.4rem;
-    border-bottom: 1.5px solid var(--color-accent-text);
+    border-bottom: 2px solid var(--ink);
   }
 
   .seq__step--message .seq__text {
     padding-inline: 0.3rem;
-    background: var(--color-paper);
+    background: var(--paper);
   }
 
   .vp-doc .seq__step--dashed {
@@ -609,10 +636,10 @@ html::after,
     content: "";
     position: absolute;
     right: 0;
-    bottom: -5.75px;
-    width: 9px;
-    height: 10px;
-    background: var(--color-accent-text);
+    bottom: -7px;
+    width: 11px;
+    height: 12px;
+    background: var(--ink);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
@@ -625,10 +652,14 @@ html::after,
   /* a note or a step one participant does alone: a slip on its lane */
   .seq__step--note .seq__text,
   .seq__step--self .seq__text {
-    border-radius: 3px;
-    padding: 0.4rem 0.7rem;
-    background: var(--color-carbon);
-    color: var(--color-ink);
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    background: var(--cyan);
+    color: var(--on-ink-color);
+  }
+
+  .seq__step--self .seq__text {
+    background: var(--red);
   }
 
   .vp-doc .seq__step--note,
@@ -690,33 +721,43 @@ html::after,
   --at: 4;
 }
 
-/* ---------- beside and below the letter ---------- */
+/* ---------- beside and below the page ---------- */
 .VPDocAsideOutline .content {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .VPDocAsideOutline .outline-title {
-  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+
+.VPDocAsideOutline .outline-marker {
+  width: 3px;
+  background: var(--red);
 }
 
 .VPDocFooter .prev-next {
+  border-top: 2px solid var(--ink);
   padding-top: 1rem;
 }
 
 .VPDocFooter .pager-link {
   border: 0;
-  border-radius: 2px;
+  border-radius: 4px;
   padding: 0.5rem 0;
 }
 
 .VPDocFooter .pager-link .desc {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .VPDocFooter .pager-link .title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.5;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 720;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
 }
 
 .VPDocFooter .pager-link:hover .title {
@@ -726,30 +767,39 @@ html::after,
 }
 
 .VPLocalNav .VPLocalNavOutlineDropdown .items {
-  top: calc(40px + var(--vp-layout-top-height));
-  max-height: calc(var(--vp-vh, 100vh) - 86px - var(--vp-layout-top-height));
+  top: 48px; /* below the bar's rule, not over it */
+  max-height: calc(var(--vp-vh, 100vh) - 94px);
 }
 
-/* 404: a letter that came back, in the envelope's window */
+/* ---------- 404: the number in both inks ---------- */
 .VPContent .NotFound {
-  margin: clamp(2rem, 12vh, 8rem) auto;
-  border: 1.5px solid var(--color-rule-strong);
-  border-radius: 10px;
-  padding: clamp(1.5rem, 5vw, 2.5rem);
-  width: min(100% - 3rem, 34rem);
-  background: var(--color-window);
-  box-shadow:
-    inset 0 2px 6px oklch(22% 0.035 258 / 0.08),
-    inset 0 0 0 4px oklch(from var(--color-paper) l c h / 0.7);
+  margin: clamp(2rem, 10vh, 7rem) auto;
+  padding: 0 24px;
+  max-width: 36rem;
   text-align: left;
 }
 
 .NotFound .code {
-  color: var(--color-muted);
-  font-family: var(--font-type);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
+  position: relative;
+  isolation: isolate;
+  color: light-dark(#ff4338, #e23a30);
+  font-size: clamp(7rem, 26vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.NotFound .code::after {
+  content: "404";
+  position: absolute;
+  inset: 0;
+  color: light-dark(#27c3e0, #1795ae);
+  mix-blend-mode: multiply;
+  transform: translate(0.09em, 0.05em);
+}
+
+.dark .NotFound .code::after {
+  mix-blend-mode: screen;
 }
 
 .NotFound .divider {
@@ -757,24 +807,35 @@ html::after,
 }
 
 .NotFound .title {
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  font-size: 1.75rem;
-  font-weight: 760;
-  font-stretch: 112%;
+  padding-top: 1.75rem;
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 780;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
 }
 
 .NotFound .quote {
   margin: 0.75rem 0 0;
   max-width: none;
-  font-size: 1rem;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
   font-weight: 400;
 }
 
 .NotFound .link {
-  border-radius: 4px;
-  padding: 0.4rem 1rem;
-  font-size: 1rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.NotFound .link:hover {
+  background: var(--red);
+  color: var(--on-ink-color);
 }
 
 @media (prefers-reduced-motion: reduce) {

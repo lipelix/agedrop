@@ -2,7 +2,7 @@
 version: 1
 slug: "docs-vitepress-theme-style-css"
 primary_target: "docs/.vitepress/theme/style.css"
-related_targets: ["docs/.vitepress/config.ts", "docs/.vitepress/sequence.ts", "docs/.vitepress/highlight.ts"]
+related_targets: ["docs/.vitepress/config.ts","docs/.vitepress/sequence.ts","docs/.vitepress/highlight.ts"]
 ---
 
 # Surface brief: doc.agedrop.dev
@@ -11,9 +11,9 @@ Scope: the documentation site, mode Read. Audience: people setting agedrop up on
 
 ## Direction contract
 
-THESIS: the letter beside its envelope. The same world as agedrop.dev (`site/styles.css`), quieter: the page is the sheet of paper, the sidebar is the envelope.
-OWN-WORLD: security tint of armored age text on the sidebar and as one line across the top, the page list in the envelope's window, typed group names, the sealed-envelope mark with its red seal, ultramarine for links and the current page, dark carbon paper for code. At night the same envelope on a dark desk.
-STORY: the tint hides, the window shows where to go, the paper is for reading. No tint behind text.
-FIRST VIEWPORT: sidebar window on the left, page title and first paragraph on paper, contents of the page on the right. On a phone: one line of tint, the bar, then the page.
-FORM: an extension of the landing page's world, no variants drawn; seed: none (pinned to the look the owner picked for site/index.html). Tokens are copied from `site/styles.css`; change both together.
-FINISH: unreviewed and undocumented is unfinished.
+THESIS: the two-ink world of agedrop.dev (`site/styles.css`) with the volume down: a white page where an ink appears only when it says something.
+OWN-WORLD: the overlapping-discs mark, Host Grotesk, near-black text on white. Red marks where you are (current page, the filter) and what only a key holder does; cyan marks what is public. Code sits on a pale wash in Google Sans Code, never on a dark slab. Dark mode is the same page on near-black.
+STORY: find the page on the left, read in the middle, jump on the right.
+FIRST VIEWPORT: a plain page list with the current page in a red pill, the title at up to 3.5rem, the first paragraph, contents on the right. On a phone the bar, then the page.
+FORM: an extension of the landing page's world, seen by the owner as part of the same variant; seed: none (pinned) "1 - ale jeste uprav pismo v code block". Tokens are copied from `site/styles.css`; change both together.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

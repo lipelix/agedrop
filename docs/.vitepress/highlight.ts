@@ -18,9 +18,9 @@ const role = (
   settings: { foreground: color(name) },
 });
 
-export const carbon = {
-  name: "agedrop-carbon",
-  type: "dark" as const,
+export const twoInks = {
+  name: "agedrop-two-inks",
+  type: "light" as const,
   fg: color("text"),
   bg: color("ground"),
   settings: [
@@ -88,7 +88,7 @@ export const commands: Transformer = {
       const text = line.map((token) => token.content).join("");
       const offset = line[0]?.offset ?? 0;
       if (!text.startsWith("$ ")) return [{ content: text, offset, color: color("output") }];
-      const { tokens } = this.codeToTokens(text.slice(2), { lang: "sh", theme: carbon });
+      const { tokens } = this.codeToTokens(text.slice(2), { lang: "sh", theme: twoInks });
       const command = (tokens[0] ?? []).map((token) => ({
         ...token,
         offset: token.offset + offset + 2,

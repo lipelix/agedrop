@@ -4,33 +4,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "nested-cards",
-        "value": "*",
-        "files": [
-          "site/index.html"
-        ],
-        "createdAt": "2026-11-11T20:27:15.172Z",
-        "reason": "assistant triage: inner boxes are <pre> code blocks (carbon slips) on the letter sheet and dark band, content not a card layout"
-      },
-      {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "site/index.html"
-        ],
-        "createdAt": "2026-12-29T12:37:41.807Z",
-        "reason": "assistant triage: .inside__wrap has 7rem block padding and side gutters on a full-width band; .table-wrap and .qa-list only have a top rule inside the padded .sheet"
-      },
-      {
-        "rule": "flat-type-hierarchy",
-        "value": "*",
-        "files": [
-          "site/index.html"
-        ],
-        "createdAt": "2026-12-29T12:37:41.853Z",
-        "reason": "assistant triage: sizes are clamp() tokens; h1 is up to 4.1rem, h2 up to 2.75rem, body 1rem to 1.125rem, so steps are well over 1.25x"
-      },
-      {
         "rule": "cramped-padding",
         "value": "*",
         "files": [
@@ -38,6 +11,15 @@
         ],
         "createdAt": "2026-12-29T13:22:44.214Z",
         "reason": "assistant triage: built files are scanned without the linked theme CSS; measured on the running pages, h2 has no border and the .VPLocalNav text sits 12px or more from its rule; the running pages report nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-29T14:25:37.000Z",
+        "reason": "assistant triage: the finding is the full-bleed cipher, an aria-hidden picture made of letters that has to run to the edge"
       }
     ]
   }

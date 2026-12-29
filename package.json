@@ -68,8 +68,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@fontsource-variable/archivo": "^6.0.1",
-    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource-variable/google-sans-code": "^6.0.1",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
     "@playwright/test": "^1.65.1",
     "@scure/base": "^2.4.0",
     "@types/node": "^22.20.5",

@@ -543,3 +543,19 @@ text, and it sits next to files that are for contributors.
   attributes VitePress writes itself are removed. A style attribute that comes back fails the build. The site loads
   nothing from another host; its fonts come from npm packages.
 - **The look is the landing page's**, in CSS only: no replaced VitePress components, so an update stays a version bump.
+
+## 2026-12-29 — A new look for the landing page and the documentation: two inks
+
+**Context.** The envelope look of the landing page was a month old and the documentation had just copied it. The owner
+wanted something newer for both and picked one of three variants.
+
+**Decision.**
+- **Two inks.** Red is whoever may read, cyan is whoever may not and everything public; where they overlap they turn
+  to ink. The landing page opens with a cipher in both inks and a filter that shows it as the agent, the owner or the
+  server sees it. `DESIGN.md` describes the system.
+- **Fonts.** Host Grotesk for text, Google Sans Code for code, on a pale ground instead of a dark one.
+- **Code examples on the landing page** are the ones from the documentation (`myapp/prod`), and the output shown is
+  what the CLI prints.
+- **Fonts are files, never `data:` URLs.** Vite inlines small ones into the CSS, where the documentation's CSP blocks
+  them; the build turns that off and fails if one comes back.
+- **The web app keeps its look for now.**
