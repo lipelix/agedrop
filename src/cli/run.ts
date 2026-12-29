@@ -3,7 +3,7 @@ import type { Command } from "./command.js";
 import { add } from "./commands/add.js";
 import { check } from "./commands/check.js";
 import { exec } from "./commands/exec.js";
-import { fulfil } from "./commands/fulfil.js";
+import { fulfill } from "./commands/fulfill.js";
 import { init } from "./commands/init.js";
 import { keygen } from "./commands/keygen.js";
 import { ls } from "./commands/ls.js";
@@ -22,7 +22,7 @@ export const COMMANDS: readonly Command[] = [
   add,
   request,
   requests,
-  fulfil,
+  fulfill,
   notify,
   ls,
   check,
@@ -57,7 +57,7 @@ export async function run(argv: readonly string[], ctx: Context): Promise<number
     ctx.stdout.write(`${version()}\n`);
     return 0;
   }
-  const command = COMMANDS.find((c) => c.name === name);
+  const command = COMMANDS.find((c) => c.name === name || c.aliases?.includes(name) === true);
   if (command === undefined) {
     ctx.stderr.write(`agedrop: unknown command "${name}"\n\n${usage()}`);
     return 2;

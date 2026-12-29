@@ -61,7 +61,7 @@ git push
 When the repository has the notification workflow (`agedrop init --ci github`, see
 [notifications.md](notifications.md)), the push tells the human about the request; nothing else is needed.
 
-The human runs `agedrop fulfil <id>`, which writes `secrets/<scope>/<NAME>.age` and deletes the request in one
+The human runs `agedrop fulfill <id>`, which writes `secrets/<scope>/<NAME>.age` and deletes the request in one
 commit. A request is done when its file is gone from the default branch:
 
 ```sh
@@ -73,7 +73,7 @@ agedrop requests --json       # what is still open
 
 Do not poll in a tight loop. If the session cannot wait, stop and hand off with a message that names the request:
 
-> Please fulfil request `k3x9abcd` (`myapp/prod/SESSION_SECRET`): `agedrop fulfil k3x9abcd`, then push.
+> Please fulfill request `k3x9abcd` (`myapp/prod/SESSION_SECRET`): `agedrop fulfill k3x9abcd`, then push.
 
 The next session continues once the request file is gone.
 

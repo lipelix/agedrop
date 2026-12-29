@@ -11,7 +11,7 @@ export const requests: Command = {
   help: `usage: agedrop requests [scope] [--json] [--repo <dir>]
 
 Lists the open requests in requests/ (in scope and the scopes nested in it,
-or all). Fulfil one with agedrop fulfil <id>. --json includes generate hints.`,
+or all). Fulfill one with agedrop fulfill <id>. --json includes generate hints.`,
   async run(ctx, args) {
     const { values, positionals } = parse(args, {
       json: { type: "boolean", default: false },

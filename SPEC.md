@@ -13,7 +13,7 @@ Anyone with the public keys can **add** a secret. Only holders of a private key 
 1. **No backend.** Storage is a git repo. History, backup and change audit come from git.
 2. **Write with public keys only.** You can add or replace a secret (CLI, static web page, CI) without any private key.
 3. **Agents ask, humans answer.** An AI agent or a script files a *request* for a secret it needs.
-   A human fulfils it, and the value is encrypted straight to the machines that will use it.
+   A human fulfills it, and the value is encrypted straight to the machines that will use it.
    The requester never receives the value.
 4. **Open format, no lock-in.** Every secret decrypts with the stock `age` CLI, with or without agedrop installed.
 
@@ -169,7 +169,7 @@ generate  = "openssl ecparam -genkey -name prime256v1 -noout"
 ```
 
 A request holds no secret material and is safe to write from an agent.
-To fulfil it, write `secrets/<scope>/<NAME>.age` and delete the request file in the same commit.
+To fulfill it, write `secrets/<scope>/<NAME>.age` and delete the request file in the same commit.
 A request for a secret that already exists asks for a new value (rotation).
 
 Validation rules:
@@ -188,7 +188,7 @@ Validation rules:
 | `agedrop add <scope> <NAME>` | no | reads the value from stdin, encrypts it to the scope's recipients |
 | `agedrop request <scope> <NAME> --reason …` | no | files a request |
 | `agedrop requests [scope]` | no | lists open requests |
-| `agedrop fulfil <id>` | no | prompts for the value, encrypts it, closes the request in one commit |
+| `agedrop fulfill <id>` | no | prompts for the value, encrypts it, closes the request in one commit |
 | `agedrop notify [id…] [--since <rev>]` | no | tells a human about new requests: ntfy, a webhook or Web Push |
 | `agedrop ls [scope]` | no | lists secrets, last change (git), stale encryption, open requests |
 | `agedrop pull <scope> --to <dir> \| --env <file>` | yes (host) | decrypts to files or to an env file |
@@ -348,7 +348,7 @@ It does not commit: the requester commits and pushes the file.
 Lists the open requests (in `scope` and the scopes nested in it, or all): id, secret, created, requester
 and reason. `--json` prints them as JSON, with the `generate` hint. `ls` lists them too.
 
-### `fulfil <id>`
+### `fulfill <id>`
 
 Shows the request and reads the value like `add`: from stdin, or from a terminal one hidden line.
 When the request has a `generate` hint, from a terminal it shows the command and asks whether to run it;
@@ -357,8 +357,8 @@ and its stderr is passed through. Whatever the source, the value is prepared as 
 value loses its trailing newlines, a file-style value keeps the exact bytes. A failing command or an empty value writes nothing.
 Then it writes `secrets/<scope>/<NAME>.age` and `agedrop.lock` as `add` does, deletes the request file,
 and commits exactly those paths (other staged changes stay staged) with the message
-`chore(secrets): fulfil <scope>/<NAME> (request <id>)`. `--no-commit`, or a repository outside a git work
-tree, skips the commit. It never prints the value, and it does not push.
+`chore(secrets): fulfill <scope>/<NAME> (request <id>)`. `--no-commit`, or a repository outside a git work
+tree, skips the commit. It never prints the value, and it does not push. `fulfil` is another name for this command.
 
 ### `notify [id…]`
 
@@ -433,7 +433,7 @@ that wrote it. The targets come from repository secrets of the same names as the
 
 ### Content
 
-A notification says which secret is requested and links to the request's fulfil form. It never holds a value
+A notification says which secret is requested and links to the request's fulfill form. It never holds a value
 and never the `generate` hint. Its fields:
 
 | Field | Value |
@@ -442,11 +442,11 @@ and never the `generate` hint. Its fields:
 | `repository` | `owner/name`, from `--github <owner/name>` or `GITHUB_REPOSITORY`; absent when neither is set |
 | `request` | `id`, `scope`, `name`, `reason`, `requested_by` and `created` of the request file; `reason` is cut to 500 characters |
 | `rotation` | `true` when `secrets/<scope>/<NAME>.age` already exists, so the request asks for a new value |
-| `url` | the fulfil form: `<app>/#/requests/<id>?repo=<owner/name>`, `<app>` being `https://app.agedrop.dev` or `--app-url`; absent without a repository |
+| `url` | the fulfill form: `<app>/#/requests/<id>?repo=<owner/name>`, `<app>` being `https://app.agedrop.dev` or `--app-url`; absent without a repository |
 
 The title is `Secret requested: <scope>/<NAME>`, or `New value requested: <scope>/<NAME>` for a rotation.
 The message is the reason, then `by <requested_by>` on its own line. A request is untrusted input (see
-§ Security notes): the notification shows the requester's claim, and the human decides in the fulfil form.
+§ Security notes): the notification shows the requester's claim, and the human decides in the fulfill form.
 
 ### Targets
 
@@ -464,7 +464,7 @@ recipe for each target.
 
 ## Web UI
 
-A static page at `https://app.agedrop.dev/` (built from `web/`) adds secrets and fulfils requests from any
+A static page at `https://app.agedrop.dev/` (built from `web/`) adds secrets and fulfills requests from any
 browser, a phone included. It has no backend: it reads and writes the repository through the GitHub API,
 encrypts in the browser with the same format library as the CLI, and needs no private key. An owner can
 also read values there, after unlocking an identity wrapped by a passkey (see § Owner passkey).
@@ -509,7 +509,7 @@ prompt; the page neither asks for it nor prevents it.
   `agedrop.toml` is not set up: the page says so once, names the repository and branch, and tells to run
   `agedrop init --owner <name>` there, instead of listing `agedrop.toml: missing` or saying it has no scopes.
 - **Add or replace**: a scope defined in `agedrop.toml`, a secret name and its value.
-- **Requests**: the open requests, newest first. Each opens a fulfil form that shows its scope, name,
+- **Requests**: the open requests, newest first. Each opens a fulfill form that shows its scope, name,
   reason, requester, date and `generate` hint. The hint is shown as text and never run. A notification links to
   `#/requests/<id>?repo=<owner/name>`: signed out, the sign-in form fills in that repository and opens the form
   after sign-in; signed in to that repository but with another one open, the page opens it and says so;
@@ -539,13 +539,13 @@ Every action is one commit, made with the GraphQL `createCommitOnBranch` mutatio
 |---|---|---|
 | add | `secrets/<scope>/<NAME>.age`, `agedrop.lock` | `chore(secrets): add <scope>/<NAME>` |
 | replace | the same | `chore(secrets): replace <scope>/<NAME>` |
-| fulfil | the same, and `requests/<id>.toml` deleted | `chore(secrets): fulfil <scope>/<NAME> (request <id>)` |
+| fulfill | the same, and `requests/<id>.toml` deleted | `chore(secrets): fulfill <scope>/<NAME> (request <id>)` |
 
 The secret is encrypted to the scope's current recipient set and recorded in `agedrop.lock` as `add` does.
 The commit names the head the page loaded as `expectedHeadOid`, so a push in between makes it fail instead
 of overwriting. The page then reloads the repository, encrypts again to the recipients it now finds, and
 tries once more. It refuses to write when `agedrop.toml`, the scope's recipients or `agedrop.lock` do not
-validate, or when the request it fulfils is gone.
+validate, or when the request it fulfills is gone.
 
 ### Owner passkey
 
@@ -594,7 +594,7 @@ browsers, so this is the one step without a CLI command.
 - **Removing a recipient does not revoke history.** Old commits stay decryptable by the removed key.
   `rekey` after removal prints the list of secrets to rotate.
 - **Requests are untrusted input.** Anyone who can push can file a request, including an agent. Its `reason`
-  is only a claim, and its `generate` hint is a shell command written by the requester: `fulfil` shows it
+  is only a claim, and its `generate` hint is a shell command written by the requester: `fulfill` shows it
   and runs it only after the human confirms (or passes `--generate`). Read it before saying yes.
 - **Agents never hold an identity.** A requester learns that a secret exists, never its value. A host that
   needs the value runs `pull` or `exec` with its own identity, outside the agent's session.

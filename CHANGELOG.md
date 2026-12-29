@@ -13,6 +13,8 @@ the CLI; such changes are marked **Breaking**.
 
 ### Changed
 
+- `agedrop fulfil` is now spelled `agedrop fulfill`, and the commit it makes says `chore(secrets): fulfill …`. The old
+  spelling still works.
 - New look for agedrop.dev, shared with the documentation site.
 - The landing page, the README, the CLI's help and the files `agedrop init` writes link to doc.agedrop.dev.
 

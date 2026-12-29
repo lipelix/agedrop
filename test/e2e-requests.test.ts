@@ -20,7 +20,7 @@ async function git(cwd: string, env: Record<string, string>, ...args: string[]):
 
 describe("requests end to end", () => {
   it(
-    "request (agent) → fulfil (human) → pull (host), and the agent never sees the value",
+    "request (agent) → fulfill (human) → pull (host), and the agent never sees the value",
     { timeout: 120_000 },
     async () => {
       await withTempDir(async (dir) => {
@@ -99,7 +99,7 @@ describe("requests end to end", () => {
         await git(agent, agentEnv, "commit", "-q", "-m", "request two secrets");
         await git(agent, agentEnv, "push", "-q", "origin", "HEAD:main");
 
-        // The owner sees the requests and fulfils them.
+        // The owner sees the requests and fulfills them.
         await git(human, humanEnv, "pull", "-q", "--ff-only", "origin", "main");
         result = await spawnCli(["requests"], { cwd: human, env: humanEnv });
         expect(result.code, result.stderr).toBe(0);
@@ -115,13 +115,13 @@ describe("requests end to end", () => {
         result = await spawnCli(["ls"], { cwd: human, env: humanEnv });
         expect(result.stdout).toContain(`${tokenId}  host/app/API_TOKEN`);
 
-        // An unrelated staged change must stay out of the fulfil commit.
+        // An unrelated staged change must stay out of the fulfill commit.
         await writeFile(join(human, "notes.txt"), "unrelated\n");
         await git(human, humanEnv, "add", "notes.txt");
 
-        // Piped from a file, as `fulfil <id> < token-file`: the env-style value loses the newline.
+        // Piped from a file, as `fulfill <id> < token-file`: the env-style value loses the newline.
         const value = "s3cret-from-the-owner";
-        result = await spawnCli(["fulfil", tokenId], {
+        result = await spawnCli(["fulfill", tokenId], {
           cwd: human,
           env: humanEnv,
           stdin: `${value}\n`,
@@ -132,7 +132,7 @@ describe("requests end to end", () => {
         expect(result.stderr).toContain("readable by:  host, owner");
         const files = await git(human, humanEnv, "show", "--name-status", "--format=%s", "HEAD");
         expect(files.trim().split("\n")).toEqual([
-          `chore(secrets): fulfil host/app/API_TOKEN (request ${tokenId})`,
+          `chore(secrets): fulfill host/app/API_TOKEN (request ${tokenId})`,
           "",
           "M\tagedrop.lock",
           `D\trequests/${tokenId}.toml`,
@@ -147,7 +147,7 @@ describe("requests end to end", () => {
           join(human, "requests", "broken.toml"),
           `scope = "host/app"\nname = "BROKEN"\nreason = "r"\nrequested_by = "a"\ncreated = "2026-11-14T00:00:00Z"\ngenerate = "echo oops >&2; exit 3"\n`,
         );
-        result = await spawnCli(["fulfil", "broken", "--generate"], { cwd: human, env: humanEnv });
+        result = await spawnCli(["fulfill", "broken", "--generate"], { cwd: human, env: humanEnv });
         expect(result.code).toBe(1);
         expect(result.stderr).toContain("oops");
         expect(result.stderr).toContain(
@@ -156,7 +156,7 @@ describe("requests end to end", () => {
         await rm(join(human, "requests", "broken.toml"));
 
         // The generate hint runs only when asked to; its output is the value and is not printed.
-        result = await spawnCli(["fulfil", keyId, "--generate"], { cwd: human, env: humanEnv });
+        result = await spawnCli(["fulfill", keyId, "--generate"], { cwd: human, env: humanEnv });
         expect(result.code, result.stderr).toBe(0);
         expect(result.stderr).toContain("running: printf 'generated-%s\\n' 42");
         expect(result.stdout + result.stderr).not.toContain("generated-42");
@@ -192,7 +192,7 @@ describe("requests end to end", () => {
         // A file-style value keeps the exact bytes, trailing newline included.
         expect(await readFile(join(out, "signing_key"), "utf8")).toBe("generated-42\n");
 
-        // And the stock age CLI reads what fulfil wrote.
+        // And the stock age CLI reads what fulfill wrote.
         const decrypted = await run(
           "age",
           ["-d", "-i", hostKey, join(host, "secrets/host/app/API_TOKEN.age")],

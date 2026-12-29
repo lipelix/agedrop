@@ -95,7 +95,7 @@ test("a notification's link opens its repository when the device is signed in to
   await expect(page.getByRole("banner")).toContainText(`${REPOSITORY} @ main`);
 });
 
-test("a notification's link for a new repository adds it and opens the fulfil form", async ({
+test("a notification's link for a new repository adds it and opens the fulfill form", async ({
   page,
 }) => {
   await connect(page, await twoRepositories());

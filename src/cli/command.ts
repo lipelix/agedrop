@@ -3,6 +3,8 @@ import { type Context, UsageError } from "./context.js";
 
 export interface Command {
   readonly name: string;
+  /** Other names that run it; the list of commands shows only `name`. */
+  readonly aliases?: readonly string[];
   readonly summary: string;
   /** Full help text: usage line first. */
   readonly help: string;

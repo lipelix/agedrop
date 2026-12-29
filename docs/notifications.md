@@ -1,6 +1,6 @@
 # Notifications for requests
 
-An agent files a request and pushes it. A CI job then tells you, with a link to the request's fulfil form.
+An agent files a request and pushes it. A CI job then tells you, with a link to the request's fulfill form.
 There is no agedrop server: the job runs `agedrop notify` in your repository's CI. Format details are in
 [SPEC.md](../SPEC.md) § Notifications.
 
@@ -25,7 +25,7 @@ needs Node 22 (the workflow installs it with `actions/setup-node`) and network a
 
 A notification holds the scope, the name, the reason (up to 500 characters), the requester and a link, never a
 value and never the `generate` hint. The reason is written by whoever filed the request, so treat it as a claim
-and decide in the fulfil form.
+and decide in the fulfill form.
 
 ## ntfy
 
@@ -38,7 +38,7 @@ and decide in the fulfil form.
 4. With a self-hosted ntfy server or a protected topic, also
    `gh secret set AGEDROP_NTFY_TOKEN --body "tk_…"`, an ntfy access token with write access to the topic.
 
-Tapping the notification opens the fulfil form in the web UI.
+Tapping the notification opens the fulfill form in the web UI.
 
 Try it from your machine first: `AGEDROP_NTFY_URL=https://ntfy.sh/<topic> agedrop notify` sends every open
 request, and `agedrop notify --dry-run` prints what would be sent.

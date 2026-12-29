@@ -22,7 +22,7 @@ export const notify: Command = {
 Sends one notification per request: the ids given, the request files added
 since <rev> (all zeros means every open request), or every open request.
 A notification holds the scope, name, reason, requester and a link to the
-fulfil form in the web UI, never a value. Targets come from the environment:
+fulfill form in the web UI, never a value. Targets come from the environment:
   AGEDROP_NTFY_URL [AGEDROP_NTFY_TOKEN]          ntfy topic URL
   AGEDROP_WEBHOOK_URL [AGEDROP_WEBHOOK_SECRET]   JSON POST, HMAC-signed
   AGEDROP_WEBPUSH_SUBSCRIPTIONS AGEDROP_VAPID_PRIVATE_KEY AGEDROP_VAPID_SUBJECT
